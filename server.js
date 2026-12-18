@@ -118,6 +118,135 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
+// User login route
+app.post('/api/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // 1. Validate that email and password are provided and are strings
+    if (
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      !email.trim() ||
+      !password
+    ) {
+      return res.status(400).json({
+        message: 'Email and password are required.',
+      });
+    }
+
+    // 2. Clean up email
+    const cleanEmail = email.trim().toLowerCase();
+
+    // 3. Find the user by email using a parameterized SQL query
+    const user = db
+      .prepare('SELECT id, name, email, password_hash FROM Users WHERE email = ?')
+      .get(cleanEmail);
+
+    if (!user) {
+      return res.status(401).json({
+        message: 'Invalid email or password.',
+      });
+    }
+
+    // 4. Compare entered password with the stored password_hash
+    const isMatch = await bcrypt.compare(password, user.password_hash);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        message: 'Invalid email or password.',
+      });
+    }
+
+    // 5. Regenerate the session before storing userId
+    req.session.regenerate((err) => {
+      if (err) {
+        console.error('Session regeneration error:', err);
+        return res.status(500).json({
+          message: 'Could not create login session.',
+        });
+      }
+
+      req.session.userId = user.id;
+
+      // 6. Return user info without password or password_hash
+      return res.status(200).json({
+        message: 'Login successful.',
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+      });
+    });
+  } catch (error) {
+    console.error('Login error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.',
+    });
+  }
+});
+
+// User logout route
+app.post('/api/logout', (req, res) => {
+  const cookieOptions = {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: false,
+  };
+
+  if (!req.session) {
+    res.clearCookie('connect.sid', cookieOptions);
+    return res.status(200).json({
+      message: 'Logout successful.',
+    });
+  }
+
+  req.session.destroy((err) => {
+    if (err) {
+      console.error('Logout error:', err);
+      return res.status(500).json({
+        message: 'Could not log out. Please try again.',
+      });
+    }
+
+    res.clearCookie('connect.sid', cookieOptions);
+    return res.status(200).json({
+      message: 'Logout successful.',
+    });
+  });
+});
+
+// Get currently logged-in user route
+app.get('/api/me', (req, res) => {
+  try {
+    if (!req.session || !req.session.userId) {
+      return res.status(401).json({
+        message: 'Not logged in.',
+      });
+    }
+
+    const user = db
+      .prepare('SELECT id, name, email FROM Users WHERE id = ?')
+      .get(req.session.userId);
+
+    if (!user) {
+      return res.status(401).json({
+        message: 'User not found or not logged in.',
+      });
+    }
+
+    return res.status(200).json({
+      user,
+    });
+  } catch (error) {
+    console.error('Error fetching current user:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.',
+    });
+  }
+});
+
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
