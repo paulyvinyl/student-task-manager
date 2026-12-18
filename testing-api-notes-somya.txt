@@ -1,0 +1,75 @@
+Step 1: Login
+Use your registered email and password.
+$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+
+$loginBody = @{
+    email = "alice@example.com"
+    password = "Alice123"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/login" `
+    -Method POST `
+    -Body $loginBody `
+    -ContentType "application/json" `
+    -WebSession $session
+
+
+Step 2: Display all tasks
+$tasks = Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/tasks" `
+    -Method GET `
+    -WebSession $session
+
+$tasks | Format-Table id, title, description, status
+
+
+Choose the ID of a task you want to delete. For example, suppose the ID is 3.
+Step 3: Delete that task
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/tasks/3" `
+    -Method DELETE `
+    -WebSession $session
+
+
+Expected response will be similar to:
+message
+-------
+Task deleted successfully!
+
+
+The exact message depends on your implementation.
+Step 4: Verify deletion
+Run GET again:
+$tasks = Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/tasks" `
+    -Method GET `
+    -WebSession $session
+
+$tasks | Format-Table id, title, description, status
+
+
+The task with ID 3 should no longer appear.
+Step 5: Test invalid task ID
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/tasks/99999" `
+    -Method DELETE `
+    -WebSession $session
+
+
+Expected: HTTP 404 Not Found.
+Step 6: Logout
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/logout" `
+    -Method POST `
+    -WebSession $session
+
+
+Step 7: Test DELETE without login
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/tasks/3" `
+    -Method DELETE `
+    -WebSession $session
+
+
+Expected: HTTP 401 Unauthorized

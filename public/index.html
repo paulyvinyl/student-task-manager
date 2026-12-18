@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Manager - Login &amp; Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-container">
+    <section class="card auth-card">
+      <header class="auth-header">
+        <h1 class="app-title">Student Task Manager</h1>
+        <p class="app-subtitle">Organize your coursework, assignments, and deadlines</p>
+      </header>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button
+          type="button"
+          id="show-login-btn"
+          class="tab-btn active"
+          aria-selected="true"
+        >
+          Log In
+        </button>
+        <button
+          type="button"
+          id="show-register-btn"
+          class="tab-btn"
+          aria-selected="false"
+        >
+          Register
+        </button>
+      </div>
+
+      <div id="auth-message" class="message hidden" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="student@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">
+          Log In
+        </button>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input
+            type="text"
+            id="register-name"
+            name="name"
+            placeholder="Alice Johnson"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input
+            type="email"
+            id="register-email"
+            name="email"
+            placeholder="student@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input
+            type="password"
+            id="register-password"
+            name="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-full">
+          Create Account
+        </button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

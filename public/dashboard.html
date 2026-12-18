@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Manager - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="app-title">Student Task Manager</h1>
+        <p class="welcome-text">Welcome, <span id="user-name">Student</span></p>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-secondary">
+        Log Out
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <div id="dashboard-message" class="message hidden" role="alert"></div>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid" aria-label="Task summary">
+      <article class="card summary-card summary-total">
+        <p class="summary-label">Total Tasks</p>
+        <p id="total-count" class="summary-number">0</p>
+      </article>
+
+      <article class="card summary-card summary-pending">
+        <p class="summary-label">Pending</p>
+        <p id="pending-count" class="summary-number">0</p>
+      </article>
+
+      <article class="card summary-card summary-progress">
+        <p class="summary-label">In Progress</p>
+        <p id="in-progress-count" class="summary-number">0</p>
+      </article>
+
+      <article class="card summary-card summary-completed">
+        <p class="summary-label">Completed</p>
+        <p id="completed-count" class="summary-number">0</p>
+      </article>
+    </section>
+
+    <!-- Add Task Section -->
+    <section class="card add-task-section">
+      <h2 class="section-title">Add New Task</h2>
+      <form id="task-form" class="task-form">
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input
+            type="text"
+            id="task-title"
+            name="title"
+            placeholder="e.g., Complete SQL assignment"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Description</label>
+          <textarea
+            id="task-description"
+            name="description"
+            rows="3"
+            placeholder="Add details or notes (optional)"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="add-task-btn" class="btn btn-primary">
+          Add Task
+        </button>
+      </form>
+    </section>
+
+    <!-- Search, Filter & Task List Section -->
+    <section class="card tasks-section">
+      <div class="tasks-header">
+        <h2 class="section-title">Your Tasks</h2>
+
+        <div class="controls-bar">
+          <div class="search-group">
+            <label for="search-input" class="sr-only">Search tasks</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search tasks..."
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="status-filter" class="sr-only">Filter by status</label>
+            <select id="status-filter">
+              <option value="All">All</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-list" class="task-list">
+        <p id="empty-state" class="empty-state">
+          No tasks yet. Add your first task above!
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

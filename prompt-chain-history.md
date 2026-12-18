@@ -348,3 +348,224 @@ prompt-chain-history.md file.
   your completion report.
 Stop after implementing and explaining the
 logout API. Do not start the next API.
+
+
+---
+
+## #8 Add GET /api/tasks endpoint to server.js
+
+We are continuing our Student Task Manager project.
+
+Read the existing README.md first, then inspect
+db.js and server.js before making any changes.
+
+We are beginning the Task Management APIs
+described in Phase 3 of our README.md.
+
+The health-check, registration, login and logout
+APIs have been implemented and manually verified.
+
+The GET /api/me endpoint has been prompted,
+but full manual verification is still pending.
+Inspect its actual implementation if present.
+
+Task: Add a GET /api/tasks endpoint to our
+existing server.js that retrieves all tasks
+belonging to the currently logged-in student.
+
+Requirements:
+
+1. Use the existing Express application,
+   SQLite database connection and
+   express-session middleware.
+
+2. Inspect the existing login and /api/me
+   implementations to understand how the
+   authenticated student is identified.
+
+3. Create the following endpoint:
+
+   GET /api/tasks
+
+4. Verify that the user is authenticated
+   using the existing session mechanism.
+
+5. If the user is not authenticated, return
+   HTTP 401 with a clear JSON error message.
+
+6. Obtain the logged-in student's ID from
+   req.session.userId after confirming that
+   this matches the existing implementation.
+
+7. Retrieve only the tasks belonging to
+   the authenticated student using a
+   parameterized SQL query with db.prepare()
+   and .all().
+
+8. Filter the database query using the
+   Tasks.user_id column and the authenticated
+   student's session user ID.
+
+9. Never use a user ID supplied through the
+   request body, URL parameters or query
+   string to determine task ownership.
+
+10. Return the existing task fields:
+
+    - id
+    - user_id
+    - title
+    - description
+    - status
+    - created_at
+
+11. Return HTTP 200 with a JSON object
+    containing the student's tasks in
+    a tasks array.
+
+    Example response:
+
+    {
+      "tasks": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "Finish homework",
+          "description": "Complete SQL assignment",
+          "status": "pending",
+          "created_at": "2026-12-18 10:00:00"
+        }
+      ]
+    }
+
+    The example is illustrative only.
+    Do not insert sample data.
+
+12. If the authenticated student has no
+    tasks, return HTTP 200 with:
+
+    {
+      "tasks": []
+    }
+
+13. Handle unexpected database or server
+    errors with HTTP 500 and a clear JSON
+    error message without exposing internal
+    server details.
+
+14. Remember that better-sqlite3 database
+    queries are synchronous. Do not introduce
+    unnecessary async/await.
+
+Database consistency review:
+
+Our README.md specifies lowercase task status
+values of "pending" and "completed".
+
+The original database creation prompt specified
+a default status of "Pending" with an uppercase P.
+
+Inspect the actual db.js schema and report:
+
+- The current default task status.
+- Whether it matches the README.md.
+- Whether this discrepancy could affect future
+  task creation, filtering or summary counts.
+
+Do not modify the database schema, existing
+records or status values as part of this task.
+Return status values as currently stored.
+
+Important:
+
+- Modify only server.js and
+  prompt-chain-history.md.
+- Preserve the existing CommonJS syntax.
+- Reuse the existing database connection.
+- Preserve all existing APIs, middleware,
+  CORS and session configuration.
+- Reuse existing authentication middleware
+  if already available and appropriate.
+- Do not refactor existing authentication APIs.
+- Do not install additional packages.
+- Do not create additional files, database
+  tables or columns.
+- Do not modify db.js, README.md or any
+  other project files.
+- Do not create POST, PUT or DELETE task
+  endpoints yet.
+- Do not implement search, filtering,
+  sorting, pagination or dashboard summaries.
+- Do not create or modify frontend code.
+- Do not insert sample tasks.
+- Do not perform Git operations or deployment.
+- Keep the code simple and beginner-friendly.
+- Avoid unnecessary advanced patterns and
+  complicated abstractions.
+- If an existing implementation conflicts
+  with these requirements and requires
+  changes outside the authorized scope,
+  stop and explain the conflict before editing.
+
+After implementing the code:
+
+1. Show the complete new GET /api/tasks
+   API section and explain where it was
+   added in server.js.
+
+2. Explain the code section by section in
+   beginner-friendly language, especially:
+
+   - How the session identifies the student.
+   - Authentication versus authorization.
+   - How Users.id relates to Tasks.user_id.
+   - The SQL SELECT statement.
+   - The SQL WHERE clause.
+   - Parameterized SQL queries.
+   - db.prepare() and .all().
+   - Why .all() is used instead of .get().
+   - How the endpoint prevents students
+     from accessing other students' tasks.
+   - Why an empty array is a successful
+     response rather than an error.
+   - HTTP status codes and JSON responses.
+
+3. Report the database status capitalization
+   findings separately.
+
+4. Confirm which files were modified and
+   whether any existing functionality changed.
+
+5. Clearly distinguish checks actually
+   performed from functionality that still
+   requires manual testing.
+
+Prompt Chain Documentation:
+
+After completing the authorized task, append
+this entire prompt verbatim to the existing
+prompt-chain-history.md file.
+
+- Read the existing file first.
+- Continue the existing chronological numbering.
+- Follow the existing Markdown formatting.
+- Add a descriptive heading of fewer than
+  10 words summarizing this prompt's objective.
+- Preserve the complete prompt exactly as
+  submitted, including these documentation
+  instructions and the final stop instruction.
+- Do not summarize, paraphrase, correct or
+  omit any part of the prompt.
+- Do not include your response, generated
+  code or implementation report.
+- Do not modify or remove previous entries.
+- Do not duplicate an existing identical entry.
+- Verify that the appended prompt matches
+  the original prompt verbatim.
+- Confirm the entry number and heading in
+  your completion report.
+
+Stop after implementing, explaining and
+documenting GET /api/tasks.
+
+Do not start the next API.
