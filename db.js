@@ -21,7 +21,7 @@ db.exec(`
   )
 `);
 
-// Create the Tasks table if it does not already exist
+// Create the Tasks table if it does not already exist (for fresh databases)
 db.exec(`
   CREATE TABLE IF NOT EXISTS Tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,10 +29,33 @@ db.exec(`
     title TEXT NOT NULL,
     description TEXT,
     status TEXT NOT NULL DEFAULT 'Pending',
+    priority TEXT NOT NULL DEFAULT 'Medium' CHECK (priority IN ('Low', 'Medium', 'High')),
+    due_date TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(id)
   )
 `);
+
+// Upgrade an existing Tasks table safely without losing data
+const taskColumns = db.pragma('table_info(Tasks)');
+const hasPriority = taskColumns.some((col) => col.name === 'priority');
+const hasDueDate = taskColumns.some((col) => col.name === 'due_date');
+
+if (!hasPriority || !hasDueDate) {
+  const migrateTasksTable = db.transaction(() => {
+    if (!hasPriority) {
+      db.exec(
+        "ALTER TABLE Tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'Medium' CHECK (priority IN ('Low', 'Medium', 'High'))"
+      );
+    }
+
+    if (!hasDueDate) {
+      db.exec('ALTER TABLE Tasks ADD COLUMN due_date TEXT');
+    }
+  });
+
+  migrateTasksTable();
+}
 
 console.log('Database tables (Users and Tasks) are ready.');
 
