@@ -1469,3 +1469,343 @@ submitted prompt and report its entry number and heading.
 Stop after the database migration code, isolated verification, and
 prompt logging. Wait for my review before touching the real database
 or starting the API changes.
+
+
+---
+
+## #25 Create PROJECT_MILESTONES.md tracking dashboard and checklist
+
+Act as my development partner on the CICD Student Task Manager
+assignment. Create a project milestone checklist so we can track
+the approved V2 plan, resume work easily, and report progress
+when we submit the pull request to Somya.
+
+Read README.md and prompt-chain-history.md first. Use the plan
+and confirmed results below to create PROJECT_MILESTONES.md in
+the project root. The README may still describe the classroom app.
+
+Add these sections:
+
+Start PROJECT_MILESTONES.md with the document title and a one-sentence
+description of its purpose. Immediately below that, add a Progress
+Dashboard. Then include the current checkpoint, approved checklist,
+verification notes, and plan change log.
+
+The dashboard must show:
+
+- A visual progress bar using one green square per completed milestone
+  and one empty square per remaining milestone for this project.
+- A table with Total Milestones, Completed, and Remaining.
+- Overall completion as a whole percentage, calculated by dividing
+  completed milestones by total active milestones and rounding.
+- Last completed milestone, next milestone and its current status,
+  and a brief summary of the work still ahead.
+
+The checklist is the source for the counts. The starting totals are
+14 milestones, 5 completed, 9 remaining, and 36% complete. The next
+milestone is GET /api/tasks. Its prompt is drafted and has not been run.
+
+Whenever a milestone status changes, refresh the dashboard and verify
+the numbers agree with the checklist. A milestone awaiting manual
+verification stays unchecked and counts as remaining. If an approved
+plan change supersedes or cancels a milestone, preserve its original
+entry, document the change, and count only the active scope.
+
+Use standard GitHub Markdown. Keep the dashboard compact and readable
+in both GitHub and the IDE preview.
+
+1. Current checkpoint
+   Record the active development branch as v2-dev, created from
+   classroom baseline 0d45606. Record the first local milestone
+   commit, 8de4406, "Add SQLite migration for task priority and
+   due dates." GitHub push status is unconfirmed. The GET /api/tasks
+   prompt was drafted but has not been run.
+
+2. Approved plan checklist
+   Use the following checklist. Preserve the wording and order.
+
+   - [x] Define the V2 assignment scope and review the classroom baseline.
+   - [x] Inspect the live SQLite schema and existing task routes.
+   - [x] Create v2-dev from the verified classroom baseline.
+   - [x] Add priority and due_date to SQLite without losing existing tasks.
+   - [x] Verify the migration locally and commit the database milestone.
+   - [ ] Extend and verify GET /api/tasks to return priority and due_date.
+   - [ ] Extend and verify POST /api/tasks for single and bulk creation.
+   - [ ] Extend and verify PUT /api/tasks/:id for priority and due-date edits.
+   - [ ] Complete and capture the required API checks, including DELETE,
+         validation, unauthenticated access, and user isolation.
+   - [ ] Add priority and due-date controls to task creation and editing,
+         and display the new fields on task cards.
+   - [ ] Add priority filtering, sorting, overdue highlighting, and all
+         six dashboard counts. Verify these alongside search and status
+         filtering.
+   - [ ] Run the complete browser flow and capture required screenshots.
+   - [ ] Update the README and verify local-only files are excluded from
+         the submission.
+   - [ ] Prepare the walkthrough and submit the GitHub repository link,
+         evidence, and v2-dev-to-main pull request for Somya's review.
+
+3. Verification notes
+   Reference prompt history entries #23 and #24 for inspection
+   and migration. Record that Aggi tested the migration on
+   isolated databases, then I ran it locally and verified in
+   SQLite Viewer that all seven tasks were present with Medium
+   priority and NULL due dates. Record GET /api/tasks as next.
+   Do not mark any V2 API or dashboard work complete.
+
+4. Plan change log
+   Start with "No approved plan changes recorded." For future
+   approved changes, record the date, affected milestone,
+   original plan, approved change, and reason. Keep the original
+   checklist entry visible. Show any replacement or superseding
+   work in the change log, and leave canceled work unchecked.
+
+Maintenance rules
+
+- Preserve the original checklist wording and order. Routine
+  updates may change checkbox states, add verification notes,
+  and update the current checkpoint.
+- When implementation is ready but manual verification is
+  pending, leave the checkbox unchecked and note the status.
+- Check off a milestone only when its completion criteria are
+  met. Record the evidence and distinguish my manual checks
+  from your checks. Never infer a pass.
+- If a plan change is needed, explain it and wait for my
+  approval before recording it as approved.
+
+Modify only PROJECT_MILESTONES.md and prompt-chain-history.md.
+Do not run the GET prompt, modify application files, or perform
+Git operations.
+
+Prompt Chain Documentation
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Continue the existing numbering and use a descriptive heading
+of fewer than 10 words. Preserve earlier entries, skip any
+identical duplicate, and include this section and the final
+stop instruction. Verify the entry against the submitted prompt.
+
+Show the completed checklist and report which files changed and
+the prompt history entry number. Stop after documentation.
+
+
+---
+
+## #26 Add priority and due_date to GET /api/tasks
+
+Act as a Node.js and Express developer helping me extend my CICD
+Student Task Manager. Keep the change small and explain it clearly.
+
+We are working on v2-dev. The SQLite migration for priority and
+due_date has been committed and verified on my local database.
+Read README.md and PROJECT_MILESTONES.md first, then inspect db.js
+and the existing GET /api/tasks handler in server.js before editing.
+
+Update only GET /api/tasks. Add priority and due_date to the existing
+explicit SQL SELECT list. Return both fields on every task using the
+values stored in SQLite. An unset due_date should appear as JSON null.
+
+Preserve the existing task fields, the { "tasks": [...] } response,
+the empty-array response, and the current status codes and error
+handling. Keep the parameterized user_id filter based on
+req.session.userId and the existing newest-first ordering
+(created_at DESC, id DESC).
+
+The only files you may modify are server.js, PROJECT_MILESTONES.md,
+and prompt-chain-history.md. In server.js, change only the existing
+GET /api/tasks handler. Leave POST, PUT, DELETE, authentication,
+middleware, database code, and frontend files unchanged.
+Do not install packages or run Git write operations.
+
+Show the exact code change and explain how the two selected columns
+appear in the JSON response. Run node --check server.js and report
+the actual result. Leave manual Postman testing to me.
+
+Milestone Tracking
+
+In PROJECT_MILESTONES.md, preserve the approved checklist wording,
+order, and all checkbox states. After the change and a successful
+syntax check, record that GET /api/tasks is implemented and pending
+my manual Postman verification. If the syntax check fails, record
+the actual status instead.
+
+Refresh the current checkpoint and the dashboard's next-milestone
+status. Keep GET /api/tasks as the next milestone, with Postman
+verification as the next action. Confirm that the progress bar,
+total, completed, remaining, and percentage still agree with the
+active checklist. This update should not increase the completed
+count. Do not alter the approved plan or the change log.
+
+If PROJECT_MILESTONES.md is missing, report that the tracking
+update could not be made. Do not recreate the plan in this step.
+
+Prompt Chain Documentation
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Follow the existing Markdown format and numbering. Use a descriptive
+heading of fewer than 10 words. Preserve previous entries, skip an
+identical duplicate, and include both documentation sections and the
+final stop instruction. Verify the appended text against the
+submitted prompt and report the entry number and heading.
+
+Report which files changed, the syntax-check result, and the
+milestone status. Stop after the GET change, syntax check, milestone
+update, and prompt logging. Wait for my review before starting
+another endpoint.
+
+
+---
+
+## #27 Add priority and due_date to POST /api/tasks
+
+Act as a Node.js and Express developer helping me extend my CICD
+Student Task Manager. Keep the change focused and beginner-friendly.
+
+We are on v2-dev. The database migration and GET /api/tasks have
+been verified locally. Read README.md and PROJECT_MILESTONES.md,
+then inspect db.js and the existing POST /api/tasks handler in
+server.js before editing.
+
+Update only the existing POST /api/tasks handler. Support priority
+and due_date in both the single-task body and each item in the bulk
+{ "tasks": [...] } body.
+
+Requirements
+
+1. For every task, default omitted priority to "Medium". If priority
+   is supplied, accept only the exact strings "Low", "Medium", and
+   "High". Return 400 with a clear JSON error for other values,
+   including null.
+
+2. Treat omitted or null due_date as no due date and store SQL NULL.
+   Otherwise, require a string in YYYY-MM-DD format representing a
+   real calendar date. Reject empty strings, malformed dates, and
+   impossible dates such as 2026-02-30 with a clear 400 JSON error.
+   Accept valid past dates. Store the date as provided, without
+   converting it into a timestamp.
+
+3. Preserve existing title and description validation and validate
+   all items before writing any rows. Preserve the existing bulk
+   transaction so the inserts remain all-or-nothing. If a bulk item
+   is invalid, identify the item in the error where practical.
+
+4. Continue deriving ownership from req.session.userId. Keep the
+   existing parameterized SQL and include priority and due_date
+   in the INSERT and the subsequent task SELECT. Preserve the
+   database defaults for status and created_at.
+
+5. Keep the existing 201 response shapes: { message, task } for
+   single creation and { message, tasks } for bulk creation. Include
+   priority and due_date on each returned task. Preserve the
+   existing authentication and server error handling.
+
+Scope and verification
+
+Modify only server.js, PROJECT_MILESTONES.md, and
+prompt-chain-history.md. In server.js, limit edits to the existing
+POST handler. Leave GET, PUT, DELETE, authentication, middleware,
+database schema, and frontend code unchanged. Do not add packages
+or perform Git write operations.
+
+Show the exact code change and explain how validation, defaults,
+and bulk insertion work. Run node --check server.js and report
+the actual result. Leave manual Postman testing to me.
+
+Milestone Tracking
+
+After implementation and a successful syntax check, record
+"Implemented, pending Postman verification" for the POST milestone
+in PROJECT_MILESTONES.md. If the check fails, record the actual
+status. Keep POST unchecked and keep it as the next milestone.
+Update the dashboard and checkpoint to show that Postman testing
+is next. Preserve the approved checklist and plan change log.
+Confirm the dashboard still shows 6 complete, 8 remaining,
+14 total, and 43% unless I have separately confirmed another
+milestone.
+
+Prompt Chain Documentation
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Follow the existing Markdown format and numbering. Use a descriptive
+heading of fewer than 10 words. Preserve previous entries and skip
+an identical duplicate. Include both documentation sections and the
+final stop instruction. Verify the appended text against the
+submitted prompt and report the entry number and heading.
+
+Report the changed files, syntax-check result, and milestone status.
+Stop after the POST change, syntax check, milestone update, and
+prompt logging. Wait for my review before working on PUT.
+
+
+---
+
+## #28 Document POST /api/tasks verification and screenshots
+
+We are continuing the CICD Student Task Manager assignment on v2-dev.
+This is a documentation and handoff step for POST /api/tasks.
+
+Read PROJECT_MILESTONES.md and prompt-chain-history.md. Check the
+following screenshots in screenshots/api/ before linking them.
+
+Single create — POST 201:
+- screenshots/api/post-tasks-single-201.png
+
+Rejected bulk request — POST 400:
+- screenshots/api/post-tasks-bulk-invalid-400.png
+
+Follow-up task list — GET 200, one response captured in four parts:
+- screenshots/api/get-tasks-after-invalid-bulk-200-01.png
+- screenshots/api/get-tasks-after-invalid-bulk-200-02.png
+- screenshots/api/get-tasks-after-invalid-bulk-200-03.png
+- screenshots/api/get-tasks-after-invalid-bulk-200-04.png
+
+Link the four GET captures together in order as parts 1–4 of a
+single response. Use relative Markdown links. If any file is
+missing or unreadable, report it separately from my test results.
+Do not rename, move, or edit the screenshots.
+
+I manually verified in Postman that all six POST checks passed:
+
+- Single create returned 201 with the supplied priority and due date.
+- Bulk create returned 201 with the expected explicit and default values.
+- Invalid priority returned 400.
+- An impossible due date returned 400.
+- A bulk request containing a blank title returned 400. I reviewed the
+  full follow-up GET response and confirmed that the valid item from
+  the rejected batch was absent.
+- A POST request sent after logout returned 401.
+
+Update PROJECT_MILESTONES.md:
+
+1. Check off the existing POST milestone. Preserve the approved
+   checklist wording, order, other checkbox states, and change log.
+   Leave the broader API testing and evidence milestone open.
+2. Record the six outcomes as my manual Postman verification and
+   link the six screenshots to the checks they support. The four
+   GET images are one follow-up check, not four separate tests.
+3. Record that the mixed-validity test verified rejection before
+   insertion. The transaction was reviewed in code, and rollback
+   after a database insertion failure was not exercised in Postman.
+4. Recalculate the dashboard from the checklist. Expect 7 complete,
+   7 remaining, 14 total, and 50%. Set POST as last completed and
+   PUT /api/tasks/:id as next. If the totals differ, report why.
+5. Add a brief handoff. GET and POST are verified. The next prompt
+   will cover editing priority and due_date through the existing PUT
+   route while preserving task ownership and existing edit behavior.
+   Leave PUT unchecked and wait for that prompt.
+
+Modify only PROJECT_MILESTONES.md and prompt-chain-history.md.
+Do not run tests, change application files, perform Git operations,
+or start PUT implementation.
+
+Prompt Chain Documentation
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Continue the existing numbering. Use a descriptive heading of
+fewer than 10 words, preserve earlier entries, skip an identical
+duplicate, and include this section and the final stop instruction.
+Verify the appended entry against the submitted text.
+
+Report the files changed, the prompt entry number, the dashboard
+totals, and the evidence linked or still pending.
+Stop after documentation and wait for the PUT prompt.

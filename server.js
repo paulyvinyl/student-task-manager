@@ -259,7 +259,7 @@ app.get('/api/tasks', (req, res) => {
     // Fetch only tasks owned by the logged-in student, sorted newest first
     const tasks = db
       .prepare(
-        'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE user_id = ? ORDER BY created_at DESC, id DESC'
+        'SELECT id, user_id, title, description, status, priority, due_date, created_at FROM Tasks WHERE user_id = ? ORDER BY created_at DESC, id DESC'
       )
       .all(req.session.userId);
 
@@ -294,17 +294,34 @@ app.post('/api/tasks', (req, res) => {
 
     const rawTasks = isBulk ? req.body.tasks : [req.body];
     const cleanTasks = [];
+    const allowedPriorities = ['Low', 'Medium', 'High'];
 
-    for (const item of rawTasks) {
-      if (!item || typeof item !== 'object') {
+    const isValidDateString = (dateStr) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return false;
+      }
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return (
+        date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day
+      );
+    };
+
+    for (let i = 0; i < rawTasks.length; i++) {
+      const item = rawTasks[i];
+      const prefix = isBulk ? `Task #${i + 1}: ` : '';
+
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
         return res.status(400).json({
-          message: 'Each task must be an object with a title.',
+          message: `${prefix}Each task must be an object with a title.`,
         });
       }
 
       if (typeof item.title !== 'string' || !item.title.trim()) {
         return res.status(400).json({
-          message: 'Every task must have a non-empty title.',
+          message: `${prefix}Every task must have a non-empty title.`,
         });
       }
 
@@ -314,29 +331,63 @@ app.post('/api/tasks', (req, res) => {
         typeof item.description !== 'string'
       ) {
         return res.status(400).json({
-          message: 'Task description must be a string.',
+          message: `${prefix}Task description must be a string.`,
         });
+      }
+
+      let priority = 'Medium';
+      if (item.priority !== undefined) {
+        if (
+          typeof item.priority !== 'string' ||
+          !allowedPriorities.includes(item.priority)
+        ) {
+          return res.status(400).json({
+            message: `${prefix}Priority must be Low, Medium, or High.`,
+          });
+        }
+        priority = item.priority;
+      }
+
+      let dueDate = null;
+      if (item.due_date !== undefined && item.due_date !== null) {
+        if (
+          typeof item.due_date !== 'string' ||
+          !isValidDateString(item.due_date)
+        ) {
+          return res.status(400).json({
+            message: `${prefix}Due date must be a valid calendar date in YYYY-MM-DD format.`,
+          });
+        }
+        dueDate = item.due_date;
       }
 
       cleanTasks.push({
         title: item.title.trim(),
         description:
           typeof item.description === 'string' ? item.description.trim() : null,
+        priority,
+        dueDate,
       });
     }
 
     const insertTask = db.prepare(
-      'INSERT INTO Tasks (user_id, title, description) VALUES (?, ?, ?)'
+      'INSERT INTO Tasks (user_id, title, description, priority, due_date) VALUES (?, ?, ?, ?, ?)'
     );
     const getTaskById = db.prepare(
-      'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE id = ?'
+      'SELECT id, user_id, title, description, status, priority, due_date, created_at FROM Tasks WHERE id = ?'
     );
 
     if (isBulk) {
       const insertMany = db.transaction((tasksToInsert) => {
         const created = [];
         for (const task of tasksToInsert) {
-          const result = insertTask.run(userId, task.title, task.description);
+          const result = insertTask.run(
+            userId,
+            task.title,
+            task.description,
+            task.priority,
+            task.dueDate
+          );
           created.push(getTaskById.get(result.lastInsertRowid));
         }
         return created;
@@ -353,7 +404,9 @@ app.post('/api/tasks', (req, res) => {
     const result = insertTask.run(
       userId,
       singleTask.title,
-      singleTask.description
+      singleTask.description,
+      singleTask.priority,
+      singleTask.dueDate
     );
     const createdTask = getTaskById.get(result.lastInsertRowid);
 
