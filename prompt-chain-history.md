@@ -21,12 +21,14 @@ Requirements
 5. Create these two tables using `CREATE TABLE IF NOT EXISTS`.
 
 Users table:
+
 - id: INTEGER PRIMARY KEY AUTOINCREMENT
 - name: TEXT NOT NULL
 - email: TEXT NOT NULL UNIQUE
 - password_hash: TEXT NOT NULL
 
 Tasks table:
+
 - id: INTEGER PRIMARY KEY AUTOINCREMENT
 - user_id: INTEGER NOT NULL, foreign key referencing Users(id)
 - title: TEXT NOT NULL
@@ -206,7 +208,7 @@ Stop after implementing the login API. Do not start the next API.
 
 ## #6 Export verbatim prompt chain history markdown file
 
-can you make a prompt chain history md file with all the prompts from this chat in chronilogical order, verbatim with no changes exactly as written. you may add a number starting at #1 followed by  a <10 word name fore each prompt that says what the prompts objective is, then the exact prompt. all in one downloadable md file and the contents displayed in a code block.
+can you make a prompt chain history md file with all the prompts from this chat in chronilogical order, verbatim with no changes exactly as written. you may add a number starting at #1 followed by a <10 word name fore each prompt that says what the prompts objective is, then the exact prompt. all in one downloadable md file and the contents displayed in a code block.
 
 ---
 
@@ -256,7 +258,7 @@ Requirements:
 
    Example:
    {
-     "message": "Logout successful"
+   "message": "Logout successful"
    }
 
 8. If the user is already logged out, handle
@@ -303,7 +305,6 @@ After implementing the code:
 
 2. Explain the code section by section in
    beginner-friendly language, especially:
-
    - req.session
    - req.session.destroy()
    - Why a callback is used
@@ -321,7 +322,7 @@ After implementing the code:
 4. Clearly distinguish any checks actually
    performed from functionality that still
    requires manual testing.
-Prompt Chain Documentation:
+   Prompt Chain Documentation:
 
 After completing the authorized task, append
 this entire prompt verbatim to the existing
@@ -345,8 +346,8 @@ prompt-chain-history.md file.
   the original prompt verbatim.
 - Confirm the entry number and heading in
   your completion report.
-Stop after implementing and explaining the
-logout API. Do not start the next API.
+  Stop after implementing and explaining the
+  logout API. Do not start the next API.
 
 ---
 
@@ -361,6 +362,7 @@ give me the API command to test in postman to test the logout easy copy n paste 
 Please inspect my existing `server.js` and add the missing GET /api/me API to check the currently logged-in user.
 
 Requirements:
+
 - Check `req.session.userId`.
 - If the user is not logged in, return HTTP 401.
 - If logged in, fetch the user's `id`, `name`, and `email` from the existing SQLite users table.
@@ -434,7 +436,6 @@ Requirements:
    string to determine task ownership.
 
 10. Return the existing task fields:
-
     - id
     - user_id
     - title
@@ -449,16 +450,16 @@ Requirements:
     Example response:
 
     {
-      "tasks": [
-        {
-          "id": 1,
-          "user_id": 1,
-          "title": "Finish homework",
-          "description": "Complete SQL assignment",
-          "status": "pending",
-          "created_at": "2026-12-18 10:00:00"
-        }
-      ]
+    "tasks": [
+    {
+    "id": 1,
+    "user_id": 1,
+    "title": "Finish homework",
+    "description": "Complete SQL assignment",
+    "status": "pending",
+    "created_at": "2026-12-18 10:00:00"
+    }
+    ]
     }
 
     The example is illustrative only.
@@ -468,7 +469,7 @@ Requirements:
     tasks, return HTTP 200 with:
 
     {
-      "tasks": []
+    "tasks": []
     }
 
 13. Handle unexpected database or server
@@ -538,7 +539,6 @@ After implementing the code:
 
 2. Explain the code section by section in
    beginner-friendly language, especially:
-
    - How the session identifies the student.
    - Authentication versus authorization.
    - How Users.id relates to Tasks.user_id.
@@ -612,6 +612,7 @@ Modify this same API so it supports both:
    `{ "tasks": [{ "title": "Complete SQL", "description": "Practise SQL JOINs" }, { "title": "Study Python", "description": "Practise dictionaries" }] }`
 
 Requirements:
+
 - Keep the same endpoint: `POST /api/tasks`.
 - Preserve the existing login/session authentication.
 - Get the user ID only from `req.session.userId`.
@@ -639,6 +640,7 @@ We are continuing our existing Student Task Manager project.
 First, carefully inspect the existing `server.js` and `db.js`.
 
 We have already implemented and tested:
+
 - User registration
 - User login and logout
 - Session authentication
@@ -650,6 +652,7 @@ Now implement the following two APIs in the existing `server.js`.
 ### 1. GET `/api/tasks` – Retrieve All Tasks
 
 Requirements:
+
 - Check whether the user is logged in using `req.session.userId`.
 - Return HTTP 401 if the user is not authenticated.
 - Retrieve only the tasks belonging to the logged-in user.
@@ -663,6 +666,7 @@ Requirements:
 We want to update only one task per request.
 
 Requirements:
+
 - Check whether the user is logged in.
 - Read the task ID from `req.params.id`.
 - Allow updating the task's title, description and status.
@@ -681,6 +685,7 @@ Requirements:
 - Handle invalid input and server errors appropriately.
 
 ### Important instructions
+
 - Preserve all existing working APIs.
 - Do not modify registration, login, logout or GET `/api/me`.
 - Do not modify the existing POST `/api/tasks` implementation.
@@ -689,6 +694,7 @@ Requirements:
 - Keep the code beginner-friendly with comments explaining important logic.
 
 After implementation:
+
 1. Explain both APIs in simple language.
 2. Show the Postman method, URL and JSON body for testing each API.
 3. Explain how the task ID is used in the PUT URL.
@@ -705,6 +711,7 @@ Our backend uses Node.js, Express, SQLite with better-sqlite3, bcryptjs and expr
 First, carefully inspect the existing `server.js` and `db.js` files.
 
 We have already implemented:
+
 - Health-check API
 - User registration API
 - User login API
@@ -719,6 +726,7 @@ Now implement the final backend API:
 DELETE /api/tasks/:id
 
 Requirements:
+
 1. The user must be logged in to delete a task.
 2. Read the task ID from `req.params.id`.
 3. Validate that the ID is a positive integer.
@@ -730,6 +738,7 @@ Requirements:
 9. Follow the existing coding style and response format in `server.js`.
 
 Important:
+
 - Do not modify any existing working APIs.
 - Do not change the database structure.
 - Do not create additional files.
@@ -761,6 +770,7 @@ Create or update only these three files:
 Create a modern, clean and beginner-friendly authentication page.
 
 Include:
+
 - Student Task Manager branding.
 - Registration form with name, email and password.
 - Login form with email and password.
@@ -773,6 +783,7 @@ Include:
 Create a professional Student Task Manager dashboard.
 
 Include:
+
 - Welcome section with a placeholder for the logged-in user's name.
 - Logout button.
 - Four summary cards:
@@ -791,6 +802,7 @@ Include:
 Create a shared stylesheet for both pages.
 
 Design requirements:
+
 - Modern, clean and professional appearance.
 - Attractive but simple color combination.
 - Responsive layout for desktop, tablet and mobile.
@@ -848,6 +860,7 @@ http://localhost:3000
 Implement the following functionality:
 
 **1. Login and Register tabs**
+
 - Use #showLoginTab and #showRegisterTab.
 - Clicking Login should show the login form.
 - Clicking Register should show the registration form.
@@ -855,6 +868,7 @@ Implement the following functionality:
 - Use the existing HTML classes and IDs.
 
 **2. User Registration**
+
 - Read name, email and password from the registration form.
 - Send a POST request to /api/register.
 - Send the data as JSON.
@@ -864,6 +878,7 @@ Implement the following functionality:
 - Handle duplicate email and validation errors.
 
 **3. User Login**
+
 - Read email and password from the login form.
 - Send a POST request to /api/login.
 - Send the data as JSON.
@@ -872,6 +887,7 @@ Implement the following functionality:
 - After successful login, redirect to dashboard.html.
 
 **4. Error handling**
+
 - Handle network errors gracefully.
 - Prevent default form submission.
 - Do not store passwords or session IDs in localStorage or sessionStorage.
@@ -881,12 +897,14 @@ Implement the following functionality:
 Implement the following functionality:
 
 **1. Check Login Session**
+
 - When dashboard.html loads, call GET /api/me.
 - Include credentials: "include".
 - If the user is not logged in or receives a 401 response, redirect to index.html.
 - Display the logged-in user's name in #userName.
 
 **2. Load Tasks**
+
 - Call GET /api/tasks.
 - Include credentials: "include".
 - The backend returns an array of tasks.
@@ -895,6 +913,7 @@ Implement the following functionality:
 - Use the existing CSS classes.
 
 **3. Add a Task**
+
 - Use #taskForm.
 - Read the title and description.
 - Send POST /api/tasks with JSON containing title and description.
@@ -903,6 +922,7 @@ Implement the following functionality:
 - Clear the form after success.
 
 **4. Edit a Task**
+
 - Provide an Edit button for each task.
 - Allow the user to update its title, description and status.
 - Send PUT /api/tasks/:id.
@@ -911,6 +931,7 @@ Implement the following functionality:
 - Refresh the task list and counts after updating.
 
 **5. Delete a Task**
+
 - Provide a Delete button for each task.
 - Ask for confirmation before deleting.
 - Send DELETE /api/tasks/:id.
@@ -918,6 +939,7 @@ Implement the following functionality:
 - Refresh the task list and counts after successful deletion.
 
 **6. Search and Filter**
+
 - Use #searchInput to search tasks by title or description.
 - Use #statusFilter to filter by Pending, In Progress or Completed.
 - Support using search and status filter together.
@@ -925,6 +947,7 @@ Implement the following functionality:
 
 **7. Dashboard Summary**
 Update these existing elements:
+
 - #totalTasksCount
 - #pendingTasksCount
 - #inProgressTasksCount
@@ -933,6 +956,7 @@ Update these existing elements:
 Counts must update after adding, editing or deleting tasks.
 
 **8. Logout**
+
 - Use #logoutButton.
 - Send POST /api/logout.
 - Include credentials: "include".
@@ -942,7 +966,7 @@ Counts must update after adding, editing or deleting tasks.
 ## Important Development Rules
 
 - Create only public/auth.js and public/dashboard.js.
-#Important Development Rules
+  #Important Development Rules
 
 - Create only public/auth.js and public/dashboard.js.
 - Do not modify index.html, dashboard.html, style.css, server.js or db.js.
@@ -958,6 +982,7 @@ Counts must update after adding, editing or deleting tasks.
 - Do not introduce unnecessary libraries or frameworks.
 
 After creating both files:
+
 1. Explain the purpose of auth.js and dashboard.js.
 2. Explain how each frontend function communicates with the backend.
 3. List the APIs used by each file.
@@ -1031,6 +1056,7 @@ Create a clear review report with three sections:
 - Passed checks: Features and configurations that appear correct.
 
 For every issue, mention:
+
 - File name
 - Exact code or section causing the issue
 - Why it is a problem
@@ -1126,6 +1152,7 @@ Create a clear review report with three sections:
 - Passed checks: Features and configurations that appear correct.
 
 For every issue, mention:
+
 - File name
 - Exact code or section causing the issue
 - Why it is a problem
@@ -1166,7 +1193,7 @@ what is in 1 and 2 currently works fine tested and verified, your suggestions br
 
 ## #19 Request prompt chain history update with authorization
 
-update the prompt-chain-history.md with all the new prompts to current prompt following the rules in the original  prompt history prompt given earlier that created the prompt  chain history .md. before starting verify you understand what to do and explain briefly then ask for authorization
+update the prompt-chain-history.md with all the new prompts to current prompt following the rules in the original prompt history prompt given earlier that created the prompt chain history .md. before starting verify you understand what to do and explain briefly then ask for authorization
 
 ---
 
@@ -1179,7 +1206,6 @@ explain how those 2 prompts ocured between 7 and 8? how is that possible if you 
 ## #21 Authorize Option A full chronological prompt history update
 
 option A please, continue authorized
-
 
 ---
 
@@ -1285,7 +1311,6 @@ the entry against the submitted text and report its number and heading.
 Stop after providing the Markdown handoff and reporting the prompt
 history entry. Do not start assignment planning or implementation.
 
-
 ---
 
 ## #23 Inspect database schema and task APIs read-only
@@ -1385,7 +1410,6 @@ text and report its number and heading.
 Stop after reporting the inspection findings and confirming the
 prompt history entry. Wait for my approval before implementation.
 
-
 ---
 
 ## #24 Add priority and due_date migration to db.js
@@ -1470,7 +1494,6 @@ Stop after the database migration code, isolated verification, and
 prompt logging. Wait for my review before touching the real database
 or starting the API changes.
 
-
 ---
 
 ## #25 Create PROJECT_MILESTONES.md tracking dashboard and checklist
@@ -1523,7 +1546,6 @@ in both GitHub and the IDE preview.
 
 2. Approved plan checklist
    Use the following checklist. Preserve the wording and order.
-
    - [x] Define the V2 assignment scope and review the classroom baseline.
    - [x] Inspect the live SQLite schema and existing task routes.
    - [x] Create v2-dev from the verified classroom baseline.
@@ -1588,7 +1610,6 @@ stop instruction. Verify the entry against the submitted prompt.
 Show the completed checklist and report which files changed and
 the prompt history entry number. Stop after documentation.
 
-
 ---
 
 ## #26 Add priority and due_date to GET /api/tasks
@@ -1652,7 +1673,6 @@ Report which files changed, the syntax-check result, and the
 milestone status. Stop after the GET change, syntax check, milestone
 update, and prompt logging. Wait for my review before starting
 another endpoint.
-
 
 ---
 
@@ -1736,7 +1756,6 @@ Report the changed files, syntax-check result, and milestone status.
 Stop after the POST change, syntax check, milestone update, and
 prompt logging. Wait for my review before working on PUT.
 
-
 ---
 
 ## #28 Document POST /api/tasks verification and screenshots
@@ -1748,12 +1767,15 @@ Read PROJECT_MILESTONES.md and prompt-chain-history.md. Check the
 following screenshots in screenshots/api/ before linking them.
 
 Single create — POST 201:
+
 - screenshots/api/post-tasks-single-201.png
 
 Rejected bulk request — POST 400:
+
 - screenshots/api/post-tasks-bulk-invalid-400.png
 
 Follow-up task list — GET 200, one response captured in four parts:
+
 - screenshots/api/get-tasks-after-invalid-bulk-200-01.png
 - screenshots/api/get-tasks-after-invalid-bulk-200-02.png
 - screenshots/api/get-tasks-after-invalid-bulk-200-03.png
@@ -1809,7 +1831,6 @@ Verify the appended entry against the submitted text.
 Report the files changed, the prompt entry number, the dashboard
 totals, and the evidence linked or still pending.
 Stop after documentation and wait for the PUT prompt.
-
 
 ---
 
@@ -1945,7 +1966,6 @@ Report the changed files, syntax-check result, milestone status,
 and prompt entry number. Stop after this PUT task and wait for my
 manual verification before proceeding.
 
-
 ---
 
 ## #30 Close and push verified PUT /api/tasks/:id milestone
@@ -2054,3 +2074,59 @@ Report the changed files, prompt entry number, verification and diff
 results, commit IDs, remote tip, tracker tallies and badges, and any
 remaining working-tree changes. Stop before starting the broader API
 checks and evidence milestone.
+
+---
+
+## #31 Audit nine API checks and reconcile tracker
+
+i just gave you the class notes from the instructor (please be aware ther are some typos in it from her typing fast to keep up with class so keep that in mind), the student task manager assignment and the course/module material. for your reference when needed. here is the next prompt to follow: Act as my QA partner for the CICD Student Task Manager on v2-dev.
+Audit the nine required API checks and identify the evidence I still
+need to capture in Postman. This is an evidence audit.
+
+Read PROJECT_MILESTONES.md, prompt-chain-history.md, the task handlers
+in server.js, and the evidence under screenshots/api/. Use Section 6
+of Somya's assignment if available. Its nine checks are:
+
+1. Create a task with priority and due date.
+2. Retrieve all tasks for the logged-in user.
+3. Update task priority.
+4. Update task due date.
+5. Update task status.
+6. Delete a task.
+7. Submit invalid task data and verify validation.
+8. Access tasks without authentication and verify rejection.
+9. Confirm one user cannot access another user's tasks.
+
+Return a nine-row table with the check, route, expected status,
+recorded manual result, existing screenshot links, and any evidence
+still needed. For each gap, give me the exact Postman method, route,
+JSON body if applicable, expected status, and suggested filename.
+
+Reuse the POST, GET, and PUT evidence where it supports a check.
+If you can view the screenshots, verify that the method, endpoint,
+request body when applicable, response, and status are legible.
+If you can only confirm that a file exists, say so. Keep my reported
+passes separate from screenshots you have actually inspected. Count
+the four parts of the earlier GET capture as one response.
+
+In PROJECT_MILESTONES.md, note the evidence gaps and leave the broader
+API milestone unchecked pending my Postman results and evidence.
+Preserve the checklist wording, order, and plan change log. Progress
+should remain 8 of 14 complete (57%).
+
+Reconcile the existing Git & GitHub Tracker with the prior handoff.
+Aggi reported that docs commit a67af7f was pushed and verified as
+the origin/v2-dev tip. Count that commit and push once if they have
+not already been counted. Count its staged review only if supported.
+Use the existing tally and badge rules. The audit itself earns no
+staging, commit, or push credit.
+
+Modify only PROJECT_MILESTONES.md and prompt-chain-history.md. Append
+this entire prompt verbatim to the history, including the final stop
+instruction. Follow the existing numbering and format, preserve
+previous entries, skip an identical duplicate, and verify the entry.
+
+Do not run API requests, create test data, edit screenshots, change
+application code, stage, commit, push, or start frontend work.
+Report the audit table, tracker updates, and prompt entry number.
+Stop and wait for my manual Postman results.

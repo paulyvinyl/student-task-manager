@@ -7,26 +7,28 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 `🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜` **57% Complete**
 
 | Total Milestones | Completed | Remaining |
-| :---: | :---: | :---: |
-| 14 | 8 | 6 |
+| :--------------: | :-------: | :-------: |
+|        14        |     8     |     6     |
 
 - **Last Completed Milestone:** Extend and verify `PUT /api/tasks/:id` for priority and due-date edits.
-- **Next Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation. *(Status: Not started.)*
+- **Next Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation. _(Status: Not started.)_
 - **Work Ahead:** Complete and capture the broader API checks (`DELETE`, validation, auth, user isolation), add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
 
 ## 🎮 Git & GitHub Tracker · v2-dev
 
-| Change | 🧪 Tested | 📦 Staged & reviewed | 💾 Committed | 🚀 On GitHub |
-| :--- | :---: | :---: | :---: | :---: |
-| SQLite migration for `priority` and `due_date` (`db.js`) | ✅ *(Aggi isolated + student SQLite Viewer)* | ⬜ *(Unconfirmed)* | ✅ `8de4406` | ✅ *(In `origin/v2-dev`)* |
-| Extend `GET` & `POST /api/tasks` (`server.js`) | ✅ *(Student Postman)* | ⬜ *(Unconfirmed)* | ✅ `38730e2` | ✅ *(In `origin/v2-dev`)* |
-| Edit priority and due date via `PUT /api/tasks/:id` | ✅ *(Leo Postman)* | ✅ *(Aggi)* | ✅ `d98d676` *(Aggi)* | ✅ *(Aggi, in `origin/v2-dev`)* |
+| Change                                                       |                  🧪 Tested                   | 📦 Staged & reviewed |     💾 Committed      |          🚀 On GitHub           |
+| :----------------------------------------------------------- | :------------------------------------------: | :------------------: | :-------------------: | :-----------------------------: |
+| SQLite migration for `priority` and `due_date` (`db.js`)     | ✅ _(Aggi isolated + student SQLite Viewer)_ |  ⬜ _(Unconfirmed)_  |     ✅ `8de4406`      |    ✅ _(In `origin/v2-dev`)_    |
+| Extend `GET` & `POST /api/tasks` (`server.js`)               |            ✅ _(Student Postman)_            |  ⬜ _(Unconfirmed)_  |     ✅ `38730e2`      |    ✅ _(In `origin/v2-dev`)_    |
+| Edit priority and due date via `PUT /api/tasks/:id`          |              ✅ _(Leo Postman)_              |     ✅ _(Aggi)_      | ✅ `d98d676` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Record verified PUT Git checkpoint (`PROJECT_MILESTONES.md`) |               — _(Docs-only)_                |     ✅ _(Aggi)_      | ✅ `a67af7f` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 
-**Confirmed So Far:** `3` tested · `1` staged diff review · `3` local V2 commits (`8de4406`, `38730e2`, `d98d676`) · `2` confirmed push events (`38730e2`, `d98d676` to `origin/v2-dev`)
+**Confirmed So Far:** `3` tested · `2` staged diff reviews · `4` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`) · `3` confirmed push events (`38730e2`, `d98d676`, `a67af7f` to `origin/v2-dev`)
 
 **Badges:**
+
 - **Earned:** 🔍 **Diff Detective** · 💾 **Clean Commit** · 🚀 **Launch Confirmed**
-- **Pending:** 🔥 **Hat Trick** *(1 of 3 changes has all three confirmed steps: Tested + Staged & reviewed + Committed)*
+- **Pending:** 🔥 **Hat Trick** _(1 of 3 changes has all three confirmed steps: Tested + Staged & reviewed + Committed)_
 
 <details>
 <summary>Badge Legend</summary>
@@ -43,9 +45,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `d98d676` — *"Support priority and due-date edits in PUT /api/tasks/:id"*
-- **GitHub Push Status:** `origin/v2-dev` matches local `d98d676`
-- **Next Action:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation.
+- **Latest Local Milestone Commit:** `a67af7f` — _"docs: record verified PUT Git checkpoint"_ (after feature commit `d98d676`)
+- **GitHub Push Status:** `origin/v2-dev` matches local `a67af7f`
+- **Next Action:** Capture Postman screenshots for the 3 remaining API audit gaps (`DELETE /api/tasks/:id` `200`, unauthenticated `401`, and cross-user isolation `404`).
 
 ---
 
@@ -84,7 +86,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     2. Bulk create returned `201` with expected explicit and default values.
     3. Invalid `priority` returned `400`.
     4. Impossible `due_date` returned `400`.
-    5. Mixed-validity bulk request containing a blank title returned `400` ([post-tasks-bulk-invalid-400.png](screenshots/api/post-tasks-bulk-invalid-400.png)), and the follow-up `GET /api/tasks` `200` response confirmed the valid item from the rejected batch was absent — captured in four parts: [part 1](screenshots/api/get-tasks-after-invalid-bulk-200-01.png), [part 2](screenshots/api/get-tasks-after-invalid-bulk-200-02.png), [part 3](screenshots/api/get-tasks-after-invalid-bulk-200-03.png), [part 4](screenshots/api/get-tasks-after-invalid-bulk-200-04.png). *(Note: The mixed-validity test verified rejection before insertion; rollback after a database insertion failure was not exercised in Postman.)*
+    5. Mixed-validity bulk request containing a blank title returned `400` ([post-tasks-bulk-invalid-400.png](screenshots/api/post-tasks-bulk-invalid-400.png)), and the follow-up `GET /api/tasks` `200` response confirmed the valid item from the rejected batch was absent — captured in four parts: [part 1](screenshots/api/get-tasks-after-invalid-bulk-200-01.png), [part 2](screenshots/api/get-tasks-after-invalid-bulk-200-02.png), [part 3](screenshots/api/get-tasks-after-invalid-bulk-200-03.png), [part 4](screenshots/api/get-tasks-after-invalid-bulk-200-04.png). _(Note: The mixed-validity test verified rejection before insertion; rollback after a database insertion failure was not exercised in Postman.)_
     6. `POST /api/tasks` sent after logout returned `401`.
 - **PUT /api/tasks/:id Evidence:**
   - **Aggi's check:** `node --check server.js` passed (exit code `0`).
@@ -97,7 +99,12 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     6. Rejected impossible `due_date` with `400` ([06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png)).
     7. Cleared `due_date` explicitly with `null` to SQL `NULL` ([07-PUT-tasks-Clear-the-date-explicitly.png](screenshots/api/07-PUT-tasks-Clear-the-date-explicitly.png)).
   - **Evidence note:** All 7 screenshot files exist on disk (`80 KB`–`110 KB`); visual pixel inspection of the PNG contents was not performed.
-- **Pending Work:** Complete and capture the required broader API checks (`DELETE`, validation, unauthenticated access, and user isolation).
+- **Pending Work (Broader API Evidence Audit):**
+  - Checks 1–5 and 7 (`POST` create, `GET` list, `PUT` priority/due_date/status, and `400` validation) have recorded manual Postman passes and screenshot files on disk (visual pixel inspection not performed).
+  - **Remaining Postman evidence gaps:**
+    - **Check #6 (`DELETE /api/tasks/:id` → `200`):** Not yet recorded/captured for V2.
+    - **Check #8 (Unauthenticated access → `401`):** `POST /api/tasks` `401` was reported earlier without a screenshot; capture a `401` screenshot.
+    - **Check #9 (Cross-user isolation → `404`):** Not yet recorded/captured in Postman; test User B accessing User A's task ID and capture `404`.
 
 ---
 
@@ -105,7 +112,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 No approved plan changes recorded.
 
-*(For future approved changes, record the date, affected milestone, original plan, approved change, and reason. Keep the original checklist entry visible, show replacement or superseding work here, and leave canceled work unchecked.)*
+_(For future approved changes, record the date, affected milestone, original plan, approved change, and reason. Keep the original checklist entry visible, show replacement or superseding work here, and leave canceled work unchecked.)_
 
 ---
 
