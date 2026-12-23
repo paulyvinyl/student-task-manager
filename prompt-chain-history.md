@@ -1809,3 +1809,248 @@ Verify the appended entry against the submitted text.
 Report the files changed, the prompt entry number, the dashboard
 totals, and the evidence linked or still pending.
 Stop after documentation and wait for the PUT prompt.
+
+
+---
+
+## #29 Add priority and due_date to PUT /api/tasks/:id
+
+Act as a Node.js and Express developer helping me extend my CICD
+Student Task Manager. Keep the change small and explain it clearly.
+
+We are on v2-dev. The SQLite migration, GET /api/tasks, and
+POST /api/tasks are verified. The milestone dashboard is at 50%.
+Read README.md and PROJECT_MILESTONES.md, then inspect db.js and
+the existing POST and PUT task handlers in server.js.
+
+Update only PUT /api/tasks/:id to support editing priority and
+due_date on an existing task.
+
+Requirements
+
+1. Preserve the existing positive-integer ID check, required title
+   and status, description behavior, and valid status values.
+   Existing edit requests must continue to work.
+
+2. If priority is omitted, preserve the saved priority. If supplied,
+   accept only "Low", "Medium", or "High". Return 400 with a clear
+   JSON error for any other value, including null.
+
+3. If due_date is omitted, preserve the saved due date. If it is
+   explicitly null, clear the saved date to SQL NULL. Otherwise,
+   apply the same date rules as POST: accept a real calendar date
+   in YYYY-MM-DD format, allow past dates, and reject empty strings,
+   malformed dates, and impossible dates with a clear 400 JSON error.
+
+4. Validate all inputs before writing. Preserve the parameterized
+   update and read-back queries scoped to both the task ID and
+   req.session.userId. Preserve the existing 401, 404, and 500
+   behavior, including 404 for a task owned by another user.
+
+5. Keep the existing 200 response shape { message, task } and include
+   the saved priority and due_date in the returned task.
+
+Scope and verification
+
+Modify only server.js, PROJECT_MILESTONES.md, and
+prompt-chain-history.md. In server.js, limit edits to the existing
+PUT handler. Leave POST, GET, DELETE, authentication, middleware,
+db.js, and the frontend unchanged. Reuse date validation if an
+appropriate helper is already available to PUT. If POST's validation
+is local to POST, do not refactor POST during this task.
+Do not install packages or perform Git write operations.
+
+Show the exact code change. Explain how omitted fields differ from
+explicit null and how ownership is preserved. Run node --check
+server.js and report the actual result. Leave Postman testing to me.
+
+Milestone Tracking
+
+After implementation and a successful syntax check, record
+"Implemented, pending Postman verification" for the PUT milestone.
+If the check fails, record the actual status. Leave PUT
+unchecked and keep it as the next milestone. Update the checkpoint
+and dashboard status. Preserve the approved plan and change log.
+Expected progress remains 7 complete, 7 remaining, 14 total, and 50%.
+
+Git & GitHub Tracker — Setup and Backfill
+
+In PROJECT_MILESTONES.md, add a "🎮 Git & GitHub Tracker · v2-dev"
+section immediately below the Progress Dashboard. If it already
+exists, preserve and reconcile its entries without counting them
+twice.
+
+Before editing, use read-only Git commands to inspect the active
+branch, working tree, and commits on v2-dev after classroom baseline
+0d45606. Review prompt-chain-history.md, milestone notes, and any
+available command results for evidence of testing and Git activity.
+
+Use this compact Markdown table:
+
+Change | 🧪 Tested | 📦 Staged & reviewed | 💾 Committed | 🚀 On GitHub
+
+Backfill meaningful V2 changes where evidence is available. Add the
+short commit ID in the Committed column. Record who performed a
+step only when a result or my confirmation supports it. A Git
+author name or a prompt that requested a step is insufficient.
+
+Add a row for "Edit priority and due date via PUT /api/tasks/:id".
+Leave all four boxes open. A syntax check does not satisfy the
+manual PUT tests.
+
+Scoring
+
+- Count one staged review per commit with evidence that the staged
+  diff was reviewed, even if git add was run several times.
+- Count each distinct local V2 commit once.
+- Count each confirmed push event once. If one push uploads several
+  commits, count one push and mark the applicable rows On GitHub.
+- If a read-only remote check is available, mark a commit On GitHub
+  when the current remote branch tip matches or contains it. Remote
+  presence alone does not establish who pushed or how many times.
+- Label incomplete historical counts as "confirmed so far" and
+  leave unsupported steps open. Do not reset the tally to zero.
+
+Badge legend
+
+- 🔍 Diff Detective — first confirmed review of a staged diff.
+- 💾 Clean Commit — first tested, focused local commit.
+- 🚀 Launch Confirmed — first confirmed push verified on GitHub.
+- 🔥 Hat Trick — three distinct meaningful changes tested, staged
+  and reviewed, then committed.
+
+Show earned and pending badges. Earlier V2 work can earn badges
+when the required evidence is available. Leave badges pending
+when any required step is unconfirmed.
+
+Keep the Git tracker separate from milestone completion. The
+assignment stays at 50% while PUT awaits Postman verification.
+Do not stage, commit, push, fetch, switch branches, open a PR,
+or merge. Keep the existing allowed-file scope.
+
+In the final report, summarize what you backfilled, what remains
+unknown, and the badges earned. Suggest a focused PUT commit
+message and list the files I should review once my tests pass.
+Include this entire section in the verbatim prompt-history entry.
+
+Prompt Chain Documentation
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Continue the existing numbering. Use a descriptive heading of
+fewer than 10 words. Preserve prior entries and skip an identical
+duplicate. Include both documentation sections and the final stop
+instruction. Verify the appended entry against the submitted text.
+
+Report the changed files, syntax-check result, milestone status,
+and prompt entry number. Stop after this PUT task and wait for my
+manual verification before proceeding.
+
+
+---
+
+## #30 Close and push verified PUT /api/tasks/:id milestone
+
+We are closing the verified PUT /api/tasks/:id milestone for the CICD
+Student Task Manager on v2-dev. I authorize staging, committing, and
+pushing this checkpoint to origin/v2-dev after you review it.
+
+1. Inspect the repository
+
+Read PROJECT_MILESTONES.md and prompt-chain-history.md. Find the existing
+"🎮 Git & GitHub Tracker · v2-dev" section and its row named
+"Edit priority and due date via PUT /api/tasks/:id".
+
+Confirm the branch, origin destination, remote branch tip, working-tree
+status, staged and unstaged diffs, and recent commits. Check which
+commits a push would publish and whether the PUT code is already
+committed or on GitHub. Reuse any existing commit and verified Git
+evidence. If the branch or remote is unexpected, the remote has
+diverged, or unrelated staged work cannot be kept separate, report
+the blocker and stop before committing or pushing.
+
+2. Record my manual verification
+
+I ran the Postman verification sequence against task ID 19 and all
+tests passed. Check these files under screenshots/api/ and link them
+in reading order using relative Markdown links:
+
+- 01-GET-task-id-19.png
+- 02-PUT-tasks-Change-only-priority.png
+- 03-PUT-tasks-Change-only-due-date.png
+- 04-PUT-tasks-Change-status-using-the-old-request-format.png
+- 05-PUT-tasks-Reject-invalid-priority.png
+- 06-PUT-tasks-Reject-impossible-date.png
+- 07-PUT-tasks-Clear-the-date-explicitly.png
+
+Record the initial state, successful priority and due-date edits,
+preservation of omitted fields, old-format status update, two rejected
+invalid values, and explicit clearing of the due date. Attribute the
+manual tests to Leo. Separate my reported results from what the
+screenshots directly show, and report any evidence gaps.
+
+Check off PUT, preserve the other checklist entries and the change
+log, and recalculate the dashboard. Expect 8 of 14 complete, 6 remaining,
+and 57%. Set PUT as last completed and the broader API checks and
+evidence milestone as next. Leave that next milestone unchecked.
+
+Update the existing PUT tracker row's Tested cell with my Postman
+verification. Preserve the existing section, columns, earlier rows,
+tallies, and badge rules. Fill the other cells as each step is verified.
+
+3. Log the prompt, stage, review, commit, and push
+
+Append this entire prompt verbatim to prompt-chain-history.md, including
+the final stop instruction. Follow the current numbering and format,
+use a descriptive heading under 10 words, preserve prior entries,
+skip an identical duplicate, and verify the appended text.
+
+Run node --check server.js and report the actual result separately
+from my Postman tests. Review the feature diff and stage explicit paths
+only for the verified work, its screenshots, and the two Markdown
+records. Check the evidence for exposed credentials or session cookies.
+Confirm that secrets, local databases, node_modules, and unrelated work
+are outside what you are about to publish.
+
+Review git status --short --branch, git diff --cached --stat,
+git diff --cached --check, and the full staged diff. If the checks
+pass and the PUT code has not already been committed, use
+"Support priority and due-date edits in PUT /api/tasks/:id" for a
+PUT-only feature commit. If the staged diff includes earlier verified
+GET and POST work that belongs in the same checkpoint, use a message
+that names the full scope. If the feature is already committed, reuse
+its hash and commit only the remaining verification documentation
+and evidence.
+
+Push only to origin/v2-dev, setting upstream if needed. Verify the
+actual remote branch tip. If a push fails or cannot be confirmed,
+record the actual outcome and leave the unconfirmed step pending.
+Do not switch branches, reset, rebase, force-push, open a PR, or merge.
+
+4. Reconcile the existing tracker
+
+Update the same PUT row with the staged-diff review, short feature
+commit ID, and verified GitHub status. Record Leo as the manual tester
+and Aggi as the performer of the Git steps she actually ran. Use existing
+evidence for earlier steps. A Git author name or remote presence alone
+does not identify who performed a push.
+
+Apply the tracker rules already in PROJECT_MILESTONES.md. Count one
+evidenced staged review per commit, each distinct local V2 commit once,
+and each confirmed push event once. A push can put several rows On GitHub
+without adding several pushes to the tally. Preserve "confirmed so far"
+where history is incomplete. Refresh earned and pending badges using
+the existing thresholds. Keep Git tallies separate from the milestone
+percentage.
+
+If the tracker gained new facts after the last commit, save them in
+one reviewed docs-only follow-up commit:
+"docs: record verified PUT Git checkpoint". Push and verify that
+commit too. Treat the dashboard tally as a snapshot taken before the
+follow-up commit. Report that commit and its verified push in the
+handoff so they can be counted at the next regular tracker update.
+Do not make another commit just to log the follow-up itself.
+
+Report the changed files, prompt entry number, verification and diff
+results, commit IDs, remote tip, tracker tallies and badges, and any
+remaining working-tree changes. Stop before starting the broader API
+checks and evidence milestone.

@@ -440,9 +440,9 @@ app.put('/api/tasks/:id', (req, res) => {
       });
     }
 
-    const { title, description, status } = req.body;
+    const { title, description, status, priority, due_date } = req.body;
 
-    // 3. Validate title, description, and status
+    // 3. Validate title, description, status, priority, and due_date
     if (typeof title !== 'string' || !title.trim()) {
       return res.status(400).json({
         message: 'Title is required and cannot be empty.',
@@ -466,16 +466,80 @@ app.put('/api/tasks/:id', (req, res) => {
       });
     }
 
+    const allowedPriorities = ['Low', 'Medium', 'High'];
+    if (
+      priority !== undefined &&
+      (typeof priority !== 'string' || !allowedPriorities.includes(priority))
+    ) {
+      return res.status(400).json({
+        message: 'Priority must be Low, Medium, or High.',
+      });
+    }
+
+    const isValidDateString = (dateStr) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return false;
+      }
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return (
+        date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day
+      );
+    };
+
+    if (
+      due_date !== undefined &&
+      due_date !== null &&
+      (typeof due_date !== 'string' || !isValidDateString(due_date))
+    ) {
+      return res.status(400).json({
+        message: 'Due date must be a valid calendar date in YYYY-MM-DD format.',
+      });
+    }
+
     const cleanTitle = title.trim();
     const cleanDescription =
       typeof description === 'string' ? description.trim() : null;
 
-    // 4. Update only if the task exists AND belongs to the logged-in user
+    // 4. Check task exists and belongs to the logged-in user before updating
+    const existingTask = db
+      .prepare(
+        'SELECT id, priority, due_date FROM Tasks WHERE id = ? AND user_id = ?'
+      )
+      .get(taskId, req.session.userId);
+
+    if (!existingTask) {
+      return res.status(404).json({
+        message: 'Task not found.',
+      });
+    }
+
+    // Preserve saved priority/due_date when omitted; clear due_date on explicit null
+    const nextPriority =
+      priority !== undefined ? priority : existingTask.priority;
+    const nextDueDate =
+      due_date === undefined
+        ? existingTask.due_date
+        : due_date === null
+          ? null
+          : due_date;
+
+    // 5. Update only if the task exists AND belongs to the logged-in user
     const result = db
       .prepare(
-        'UPDATE Tasks SET title = ?, description = ?, status = ? WHERE id = ? AND user_id = ?'
+        'UPDATE Tasks SET title = ?, description = ?, status = ?, priority = ?, due_date = ? WHERE id = ? AND user_id = ?'
       )
-      .run(cleanTitle, cleanDescription, status, taskId, req.session.userId);
+      .run(
+        cleanTitle,
+        cleanDescription,
+        status,
+        nextPriority,
+        nextDueDate,
+        taskId,
+        req.session.userId
+      );
 
     if (result.changes === 0) {
       return res.status(404).json({
@@ -483,10 +547,10 @@ app.put('/api/tasks/:id', (req, res) => {
       });
     }
 
-    // 5. Fetch and return the updated task
+    // 6. Fetch and return the updated task
     const updatedTask = db
       .prepare(
-        'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE id = ? AND user_id = ?'
+        'SELECT id, user_id, title, description, status, priority, due_date, created_at FROM Tasks WHERE id = ? AND user_id = ?'
       )
       .get(taskId, req.session.userId);
 

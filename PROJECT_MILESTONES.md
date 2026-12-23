@@ -4,24 +4,48 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 ## Progress Dashboard
 
-`🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜` **50% Complete**
+`🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜` **57% Complete**
 
 | Total Milestones | Completed | Remaining |
 | :---: | :---: | :---: |
-| 14 | 7 | 7 |
+| 14 | 8 | 6 |
 
-- **Last Completed Milestone:** Extend and verify `POST /api/tasks` for single and bulk creation.
-- **Next Milestone:** Extend and verify `PUT /api/tasks/:id` for priority and due-date edits. *(Status: Not started; waiting for PUT prompt.)*
-- **Work Ahead:** Update and verify V2 task APIs (`GET`, `POST`, `PUT`, and `DELETE`/isolation checks), add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
+- **Last Completed Milestone:** Extend and verify `PUT /api/tasks/:id` for priority and due-date edits.
+- **Next Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation. *(Status: Not started.)*
+- **Work Ahead:** Complete and capture the broader API checks (`DELETE`, validation, auth, user isolation), add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
+
+## 🎮 Git & GitHub Tracker · v2-dev
+
+| Change | 🧪 Tested | 📦 Staged & reviewed | 💾 Committed | 🚀 On GitHub |
+| :--- | :---: | :---: | :---: | :---: |
+| SQLite migration for `priority` and `due_date` (`db.js`) | ✅ *(Aggi isolated + student SQLite Viewer)* | ⬜ *(Unconfirmed)* | ✅ `8de4406` | ✅ *(In `origin/v2-dev`)* |
+| Extend `GET` & `POST /api/tasks` (`server.js`) | ✅ *(Student Postman)* | ⬜ *(Unconfirmed)* | ✅ `38730e2` | ✅ *(In `origin/v2-dev`)* |
+| Edit priority and due date via `PUT /api/tasks/:id` | ✅ *(Leo Postman)* | ⬜ | ⬜ | ⬜ |
+
+**Confirmed So Far:** `3` tested · `0` staged diff reviews · `2` local V2 commits (`8de4406`, `38730e2`) · `1` confirmed push event (`38730e2` to `origin/v2-dev`)
+
+**Badges:**
+- **Earned:** 💾 **Clean Commit** · 🚀 **Launch Confirmed**
+- **Pending:** 🔍 **Diff Detective** *(requires confirmed staged diff review)* · 🔥 **Hat Trick** *(requires 3 tested, staged-reviewed, committed changes)*
+
+<details>
+<summary>Badge Legend</summary>
+
+- 🔍 **Diff Detective** — first confirmed review of a staged diff.
+- 💾 **Clean Commit** — first tested, focused local commit.
+- 🚀 **Launch Confirmed** — first confirmed push verified on GitHub.
+- 🔥 **Hat Trick** — three distinct meaningful changes tested, staged and reviewed, then committed.
+
+</details>
 
 ---
 
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `8de4406` — *"Add SQLite migration for task priority and due dates."*
-- **GitHub Push Status:** Unconfirmed
-- **Next Action:** Wait for the `PUT /api/tasks/:id` prompt to add `priority` and `due_date` editing while preserving task ownership and existing edit behavior (`GET /api/tasks` and `POST /api/tasks` are verified).
+- **Latest Local Milestone Commit:** `38730e2` — *"Add priority and due_date to GET and POST /api/tasks (7/14 milestones)"*
+- **GitHub Push Status:** `origin/v2-dev` matches local `38730e2`
+- **Next Action:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation.
 
 ---
 
@@ -34,7 +58,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 - [x] Verify the migration locally and commit the database milestone.
 - [x] Extend and verify GET /api/tasks to return priority and due_date.
 - [x] Extend and verify POST /api/tasks for single and bulk creation.
-- [ ] Extend and verify PUT /api/tasks/:id for priority and due-date edits.
+- [x] Extend and verify PUT /api/tasks/:id for priority and due-date edits.
 - [ ] Complete and capture the required API checks, including DELETE, validation, unauthenticated access, and user isolation.
 - [ ] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
 - [ ] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
@@ -62,7 +86,18 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     4. Impossible `due_date` returned `400`.
     5. Mixed-validity bulk request containing a blank title returned `400` ([post-tasks-bulk-invalid-400.png](screenshots/api/post-tasks-bulk-invalid-400.png)), and the follow-up `GET /api/tasks` `200` response confirmed the valid item from the rejected batch was absent — captured in four parts: [part 1](screenshots/api/get-tasks-after-invalid-bulk-200-01.png), [part 2](screenshots/api/get-tasks-after-invalid-bulk-200-02.png), [part 3](screenshots/api/get-tasks-after-invalid-bulk-200-03.png), [part 4](screenshots/api/get-tasks-after-invalid-bulk-200-04.png). *(Note: The mixed-validity test verified rejection before insertion; rollback after a database insertion failure was not exercised in Postman.)*
     6. `POST /api/tasks` sent after logout returned `401`.
-- **Handoff & Pending Work:** `GET /api/tasks` and `POST /api/tasks` are verified. The next prompt will cover editing `priority` and `due_date` through the existing `PUT /api/tasks/:id` route while preserving task ownership and existing edit behavior (`PUT /api/tasks/:id` remains unchecked).
+- **PUT /api/tasks/:id Evidence:**
+  - **Aggi's check:** `node --check server.js` passed (exit code `0`).
+  - **Leo's manual Postman verification (task ID `19`, all 7 checks passed):**
+    1. Initial state of task ID `19` verified via `GET` ([01-GET-task-id-19.png](screenshots/api/01-GET-task-id-19.png)).
+    2. Changed only `priority` and preserved omitted fields ([02-PUT-tasks-Change-only-priority.png](screenshots/api/02-PUT-tasks-Change-only-priority.png)).
+    3. Changed only `due_date` and preserved omitted fields ([03-PUT-tasks-Change-only-due-date.png](screenshots/api/03-PUT-tasks-Change-only-due-date.png)).
+    4. Changed `status` using the old request format without `priority` or `due_date` ([04-PUT-tasks-Change-status-using-the-old-request-format.png](screenshots/api/04-PUT-tasks-Change-status-using-the-old-request-format.png)).
+    5. Rejected invalid `priority` with `400` ([05-PUT-tasks-Reject-invalid-priority.png](screenshots/api/05-PUT-tasks-Reject-invalid-priority.png)).
+    6. Rejected impossible `due_date` with `400` ([06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png)).
+    7. Cleared `due_date` explicitly with `null` to SQL `NULL` ([07-PUT-tasks-Clear-the-date-explicitly.png](screenshots/api/07-PUT-tasks-Clear-the-date-explicitly.png)).
+  - **Evidence note:** All 7 screenshot files exist on disk (`80 KB`–`110 KB`); visual pixel inspection of the PNG contents was not performed.
+- **Pending Work:** Complete and capture the required broader API checks (`DELETE`, validation, unauthenticated access, and user isolation).
 
 ---
 
