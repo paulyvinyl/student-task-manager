@@ -20,13 +20,13 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 | :--- | :---: | :---: | :---: | :---: |
 | SQLite migration for `priority` and `due_date` (`db.js`) | ✅ *(Aggi isolated + student SQLite Viewer)* | ⬜ *(Unconfirmed)* | ✅ `8de4406` | ✅ *(In `origin/v2-dev`)* |
 | Extend `GET` & `POST /api/tasks` (`server.js`) | ✅ *(Student Postman)* | ⬜ *(Unconfirmed)* | ✅ `38730e2` | ✅ *(In `origin/v2-dev`)* |
-| Edit priority and due date via `PUT /api/tasks/:id` | ✅ *(Leo Postman)* | ⬜ | ⬜ | ⬜ |
+| Edit priority and due date via `PUT /api/tasks/:id` | ✅ *(Leo Postman)* | ✅ *(Aggi)* | ✅ `d98d676` *(Aggi)* | ✅ *(Aggi, in `origin/v2-dev`)* |
 
-**Confirmed So Far:** `3` tested · `0` staged diff reviews · `2` local V2 commits (`8de4406`, `38730e2`) · `1` confirmed push event (`38730e2` to `origin/v2-dev`)
+**Confirmed So Far:** `3` tested · `1` staged diff review · `3` local V2 commits (`8de4406`, `38730e2`, `d98d676`) · `2` confirmed push events (`38730e2`, `d98d676` to `origin/v2-dev`)
 
 **Badges:**
-- **Earned:** 💾 **Clean Commit** · 🚀 **Launch Confirmed**
-- **Pending:** 🔍 **Diff Detective** *(requires confirmed staged diff review)* · 🔥 **Hat Trick** *(requires 3 tested, staged-reviewed, committed changes)*
+- **Earned:** 🔍 **Diff Detective** · 💾 **Clean Commit** · 🚀 **Launch Confirmed**
+- **Pending:** 🔥 **Hat Trick** *(1 of 3 changes has all three confirmed steps: Tested + Staged & reviewed + Committed)*
 
 <details>
 <summary>Badge Legend</summary>
@@ -43,8 +43,8 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `38730e2` — *"Add priority and due_date to GET and POST /api/tasks (7/14 milestones)"*
-- **GitHub Push Status:** `origin/v2-dev` matches local `38730e2`
+- **Latest Local Milestone Commit:** `d98d676` — *"Support priority and due-date edits in PUT /api/tasks/:id"*
+- **GitHub Push Status:** `origin/v2-dev` matches local `d98d676`
 - **Next Action:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation.
 
 ---
