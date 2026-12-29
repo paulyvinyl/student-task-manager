@@ -4,15 +4,15 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 ## Progress Dashboard
 
-`🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜` **57% Complete**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜` **64% Complete**
 
 | Total Milestones | Completed | Remaining |
 | :--------------: | :-------: | :-------: |
-|        14        |     8     |     6     |
+|        14        |     9     |     5     |
 
-- **Last Completed Milestone:** Extend and verify `PUT /api/tasks/:id` for priority and due-date edits.
-- **Next Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation. _(Status: Not started.)_
-- **Work Ahead:** Complete and capture the broader API checks (`DELETE`, validation, auth, user isolation), add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
+- **Last Completed Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation.
+- **Next Milestone:** Add priority and due-date controls to task creation and editing, and display the new fields on task cards. _(Status: Awaiting the next authorized prompt.)_
+- **Work Ahead:** Add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
 
 ## 🎮 Git & GitHub Tracker · v2-dev
 
@@ -22,8 +22,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 | Extend `GET` & `POST /api/tasks` (`server.js`)               |            ✅ _(Student Postman)_            |  ⬜ _(Unconfirmed)_  |     ✅ `38730e2`      |    ✅ _(In `origin/v2-dev`)_    |
 | Edit priority and due date via `PUT /api/tasks/:id`          |              ✅ _(Leo Postman)_              |     ✅ _(Aggi)_      | ✅ `d98d676` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Record verified PUT Git checkpoint (`PROJECT_MILESTONES.md`) |               — _(Docs-only)_                |     ✅ _(Aggi)_      | ✅ `a67af7f` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Record API evidence audit & pending checks (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`) |               — _(Docs-only)_                | ⬜ _(Leo: `--check` & `--stat` only)_ | ✅ `386d548` _(Leo)_ | ✅ _(Leo, in `origin/v2-dev`)_ |
 
-**Confirmed So Far:** `3` tested · `2` staged diff reviews · `4` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`) · `3` confirmed push events (`38730e2`, `d98d676`, `a67af7f` to `origin/v2-dev`)
+**Confirmed So Far:** `3` tested · `2` staged diff reviews · `5` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`) · `4` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548` to `origin/v2-dev`)
 
 **Badges:**
 
@@ -45,9 +46,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `a67af7f` — _"docs: record verified PUT Git checkpoint"_ (after feature commit `d98d676`)
-- **GitHub Push Status:** `origin/v2-dev` matches local `a67af7f`
-- **Next Action:** Capture Postman screenshots for the 3 remaining API audit gaps (`DELETE /api/tasks/:id` `200`, unauthenticated `401`, and cross-user isolation `404`).
+- **Latest Local Milestone Commit:** `386d548` — _"docs: record API evidence audit and pending checks"_ (after `a67af7f`)
+- **GitHub Push Status:** `origin/v2-dev` matches local `386d548`
+- **Next Action:** Await the next authorized prompt to add priority and due-date controls to task creation and editing and display the new fields on task cards.
 
 ---
 
@@ -61,7 +62,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 - [x] Extend and verify GET /api/tasks to return priority and due_date.
 - [x] Extend and verify POST /api/tasks for single and bulk creation.
 - [x] Extend and verify PUT /api/tasks/:id for priority and due-date edits.
-- [ ] Complete and capture the required API checks, including DELETE, validation, unauthenticated access, and user isolation.
+- [x] Complete and capture the required API checks, including DELETE, validation, unauthenticated access, and user isolation.
 - [ ] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
 - [ ] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
 - [ ] Run the complete browser flow and capture required screenshots.
@@ -99,12 +100,18 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     6. Rejected impossible `due_date` with `400` ([06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png)).
     7. Cleared `due_date` explicitly with `null` to SQL `NULL` ([07-PUT-tasks-Clear-the-date-explicitly.png](screenshots/api/07-PUT-tasks-Clear-the-date-explicitly.png)).
   - **Evidence note:** All 7 screenshot files exist on disk (`80 KB`–`110 KB`); visual pixel inspection of the PNG contents was not performed.
-- **Pending Work (Broader API Evidence Audit):**
-  - Checks 1–5 and 7 (`POST` create, `GET` list, `PUT` priority/due_date/status, and `400` validation) have recorded manual Postman passes and screenshot files on disk (visual pixel inspection not performed).
-  - **Remaining Postman evidence gaps:**
-    - **Check #6 (`DELETE /api/tasks/:id` → `200`):** Not yet recorded/captured for V2.
-    - **Check #8 (Unauthenticated access → `401`):** `POST /api/tasks` `401` was reported earlier without a screenshot; capture a `401` screenshot.
-    - **Check #9 (Cross-user isolation → `404`):** Not yet recorded/captured in Postman; test User B accessing User A's task ID and capture `404`.
+- **Broader API Checks & Evidence Closeout (9 of 9 Required Checks Passed):**
+  - _(Recorded after commit `386d548`; not part of that docs commit.)_
+  - **Check #1 — Create a task with priority and due date (`POST /api/tasks`):** Passed (`201 Created`). Student's manual Postman verification confirmed single and bulk creation with `priority` and `due_date`; evidence: [post-tasks-single-201.png](screenshots/api/post-tasks-single-201.png).
+  - **Check #2 — Retrieve all tasks for the logged-in user (`GET /api/tasks`):** Passed (`200 OK`). Student's/Leo's manual Postman verification confirmed `GET /api/tasks/` returned all 7 tasks for `user_id: 3` with `priority` and `due_date`, `GET` for task `19` ([01-GET-task-id-19.png](screenshots/api/01-GET-task-id-19.png)), and the four-part post-invalid-bulk `GET /api/tasks` `200` response (counted as one response): [part 1](screenshots/api/get-tasks-after-invalid-bulk-200-01.png), [part 2](screenshots/api/get-tasks-after-invalid-bulk-200-02.png), [part 3](screenshots/api/get-tasks-after-invalid-bulk-200-03.png), [part 4](screenshots/api/get-tasks-after-invalid-bulk-200-04.png).
+  - **Check #3 — Update task priority (`PUT /api/tasks/:id`):** Passed (`200 OK`). Leo's manual Postman verification on task `19`; evidence: [02-PUT-tasks-Change-only-priority.png](screenshots/api/02-PUT-tasks-Change-only-priority.png).
+  - **Check #4 — Update task due date (`PUT /api/tasks/:id`):** Passed (`200 OK`). Leo's manual Postman verification on task `19` (set due date and explicit `null` clear); evidence: [03-PUT-tasks-Change-only-due-date.png](screenshots/api/03-PUT-tasks-Change-only-due-date.png), [07-PUT-tasks-Clear-the-date-explicitly.png](screenshots/api/07-PUT-tasks-Clear-the-date-explicitly.png).
+  - **Check #5 — Update task status (`PUT /api/tasks/:id`):** Passed (`200 OK`). Leo's manual Postman verification on task `19` using legacy format without `priority` or `due_date`; evidence: [04-PUT-tasks-Change-status-using-the-old-request-format.png](screenshots/api/04-PUT-tasks-Change-status-using-the-old-request-format.png).
+  - **Check #6 — Delete a task (`DELETE /api/tasks/:id`):** Passed (`200 OK`). Visually inspected [08-DELETE-task-200.png](screenshots/api/08-DELETE-task-200.png) shows `DELETE http://localhost:3000/api/tasks/10` (no request body) returning `200 OK` with `{"message": "Task deleted successfully."}`. Follow-up `GET` confirming the deleted task was gone is attributed to Leo's manual verification (no separate `GET` capture).
+  - **Check #7 — Submit invalid task data and verify validation (`POST /api/tasks`, `PUT /api/tasks/:id`):** Passed (`400 Bad Request`). Student's/Leo's manual Postman verification for invalid `priority`, impossible `due_date`, and mixed-validity bulk request; evidence: [post-tasks-bulk-invalid-400.png](screenshots/api/post-tasks-bulk-invalid-400.png), [05-PUT-tasks-Reject-invalid-priority.png](screenshots/api/05-PUT-tasks-Reject-invalid-priority.png), [06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png).
+  - **Check #8 — Access tasks without authentication and verify rejection (`GET /api/tasks` after logout):** Passed (`401 Unauthorized`). Visually inspected [09-GET-tasks-unauthenticated-401.png](screenshots/api/09-GET-tasks-unauthenticated-401.png) shows `GET http://localhost:3000/api/tasks` (no request body) returning `401 Unauthorized` with `{"message": "Not logged in."}` (in addition to the earlier uncaptured `POST /api/tasks` `401`).
+  - **Check #9 — Confirm one user cannot access another user's tasks (`PUT /api/tasks/19` as User B):** Passed (`404 Not Found`). Visually inspected [10-PUT-tasks-other-user-404.png](screenshots/api/10-PUT-tasks-other-user-404.png) shows `PUT http://localhost:3000/api/tasks/19` with JSON body `{"title": "Cross-user edit test", "status": "Pending"}` returning `404 Not Found` with `{"message": "Task not found."}`. User A's recheck confirming task `19`'s title and status were unchanged is attributed to Leo's manual verification.
+  - **Screenshot inspection note:** The three new closeout captures (`08-DELETE-task-200.png`, `09-GET-tasks-unauthenticated-401.png`, `10-PUT-tasks-other-user-404.png`) were visually inspected (including checking for exposed credentials, cookies, or tokens); earlier `POST`/`GET`/`PUT` captures remain verified as files on disk without pixel inspection.
 
 ---
 

@@ -2130,3 +2130,172 @@ Do not run API requests, create test data, edit screenshots, change
 application code, stage, commit, push, or start frontend work.
 Report the audit table, tracker updates, and prompt entry number.
 Stop and wait for my manual Postman results.
+
+
+---
+
+## #32 Close broader API checks and evidence milestone
+
+Act as my QA and documentation partner for the CICD Student Task
+Manager on v2-dev. Close the broader API checks and evidence milestone
+using my confirmed Postman results and the existing evidence audit.
+
+Read PROJECT_MILESTONES.md, prompt-chain-history.md, and screenshots/api/.
+Use the nine required checks from Section 6 of Somya's assignment and
+the audit recorded in entry #31. Preserve the existing verified results
+and reuse their screenshot links.
+
+My final manual Postman results
+
+- Check #6, owner deletion: DELETE /api/tasks/:id returned 200 OK.
+  A follow-up GET confirmed the deleted task was gone.
+  Expected file: screenshots/api/08-DELETE-task-200.png
+- Check #8, unauthenticated access: After logout, GET /api/tasks
+  returned 401 Unauthorized.
+  Expected file: screenshots/api/09-GET-tasks-unauthenticated-401.png
+- Check #9, user isolation: While signed in as User B, PUT
+  /api/tasks/19 returned 404 Not Found. I signed back in as User A
+  and confirmed that task 19's title and status were unchanged.
+  Expected file: screenshots/api/10-PUT-tasks-other-user-404.png
+
+Evidence and dashboard
+
+1. Confirm the three screenshot files exist and link them using the
+   actual filenames and relative paths. If you can view the images,
+   check that the method, URL, response, status, and request body
+   where applicable are legible. If you can only verify the files
+   on disk, state that accurately. Attribute the follow-up GET and
+   User A recheck to my manual verification unless separate captures
+   actually show them.
+2. Summarize all nine checks in Verification Notes with their results
+   and evidence links. Count the earlier four-part GET capture as one
+   response. Replace the outdated pending-gap note with the closeout
+   results. Report any missing or contradictory evidence and leave
+   the milestone unchecked if a required capture is missing or
+   contradicts my result.
+3. When the closeout criteria are met, check off only the existing
+   broader API checks and evidence milestone. Preserve checklist
+   wording, order, earlier verification notes, and the plan change log.
+   Refresh the dashboard and checkpoint. Expect 9 complete, 5 remaining,
+   14 total, and 64%. Set the broader API milestone as last completed.
+   Set the existing priority/due-date form and task-card milestone as
+   next, awaiting the next authorized prompt.
+
+Git & GitHub Tracker
+
+Update the existing tracker for the docs checkpoint I performed:
+386d548 — docs: record API evidence audit and pending checks.
+My terminal output showed that I staged the two Markdown files, ran
+the cached whitespace check and stat, committed, pushed to
+origin/v2-dev, and ended with a clean working tree.
+
+Use read-only Git checks where useful. Attribute the commit and push
+to Leo. Record the staging checks actually evidenced and award
+staged-review credit only if the review satisfies the existing tracker
+rule. Count this commit and push once if absent. If the preceding
+tallies were 4 commits and 3 confirmed pushes, expect 5 and 4 after
+reconciliation, unless more recent evidence changes the totals.
+Preserve the existing badge rules. Associate the three new Postman
+results with this API milestone without implying they were part of
+commit 386d548. Keep assignment progress separate from Git scores.
+
+Scope and prompt history
+
+Modify only PROJECT_MILESTONES.md and prompt-chain-history.md.
+Append this entire prompt verbatim to the next numbered history entry,
+including the final stop instruction. Follow the existing format,
+preserve prior entries, skip an identical duplicate, and verify the
+appended text.
+
+Report the nine-check outcome, screenshot verification limits,
+dashboard totals, Git tracker changes, and prompt entry number.
+Stop after documentation. Do not run API requests, modify screenshots,
+edit application code, stage, commit, push, or start frontend work.
+
+
+---
+
+## #33 Review, commit, and push API verification closeout
+
+Act as my Git and QA partner for the CICD Student Task Manager.
+The API evidence milestone is complete. PROJECT_MILESTONES.md
+should show 9 of 14 complete (64%). I authorize you to review,
+stage, commit, and push this checkpoint to origin/v2-dev.
+
+1. Check the starting state
+
+Read PROJECT_MILESTONES.md and prompt-chain-history.md. Confirm the
+active branch is v2-dev and origin points to the expected Student
+Task Manager repository. Run git status --short --branch, inspect
+recent commits and staged and unstaged changes, and check the
+current remote v2-dev tip.
+
+Identify any existing local commits that a push would publish.
+If the branch or remote is unexpected, the remote is ahead or
+diverged, or the staged changes include unrelated work, stop and
+report what you found. Preserve unrelated working-tree changes.
+
+2. Review the API closeout
+
+Confirm the broader API milestone is checked, the dashboard shows
+9 of 14 complete (64%), and the verification notes link the three
+final captures. Confirm the next milestone is the priority and
+due-date controls and task-card display.
+
+Expected evidence under screenshots/api/:
+- 08-DELETE-task-200.png
+- 09-GET-tasks-unauthenticated-401.png
+- 10-PUT-tasks-other-user-404.png
+
+Use the recorded filenames if they differ. Check that the files
+exist and match the links. If you cannot inspect the images for
+exposed credentials, cookies, or tokens, report that limitation
+and get my confirmation before publishing any unreviewed image.
+Use my recorded Postman results. Do not rerun API requests.
+
+3. Log this prompt and review the staged change
+
+Append this entire prompt verbatim to the next numbered entry in
+prompt-chain-history.md, including the final stop instruction.
+Preserve previous entries, skip an identical duplicate, and verify
+the appended text.
+
+Stage only explicit paths for PROJECT_MILESTONES.md,
+prompt-chain-history.md, and the verified API captures that still
+need to be tracked. Review git diff --cached --name-status,
+git diff --cached --stat, git diff --cached --check, and the full
+staged text diff. Check that previous prompt entries and verified
+records were preserved. Confirm the outgoing changes contain no
+application code, unrelated files, .env files, local SQLite
+databases, node_modules, or sensitive data.
+
+If this closeout is already committed, reuse its commit ID and
+commit only any newly authorized documentation, such as this
+prompt-history entry. Avoid a duplicate closeout commit.
+
+4. Commit, push, and verify
+
+If the staged review passes, commit with a message that matches
+the actual scope. For the API evidence closeout, use:
+docs: close out API verification and evidence
+
+Check the resulting commit's files and ID. Push to origin/v2-dev.
+Verify the GitHub branch tip matches the commit you intended to
+publish, then run git status --short --branch. Report any remaining
+local changes. If the push fails, report the successful local steps
+and the actual remote result. Do not force-push, rebase, merge,
+switch branches, or open a pull request.
+
+5. Leave a Git tracker handoff
+
+Report the staged review, commit ID, push result, verified remote
+tip, and who performed each action. Attribute the Postman testing
+to Leo and the Git steps you performed to Aggi. Include a tracker
+row ready for the next update under the existing rules. The final
+hash and push outcome belong in that next regular tracker update.
+Do not create a second commit solely to record this commit.
+
+Report the files published, prompt-history entry number, final
+status, and any blockers. Stop and wait for my acceptance before
+inspecting or changing the dashboard code. Do not edit application
+code or screenshots.
