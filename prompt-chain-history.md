@@ -2299,3 +2299,581 @@ Report the files published, prompt-history entry number, final
 status, and any blockers. Stop and wait for my acceptance before
 inspecting or changing the dashboard code. Do not edit application
 code or screenshots.
+
+
+---
+
+## #34 Inspect dashboard and plan priority and due-date UI
+
+Act as my frontend development partner for the CICD Student Task
+Manager. Inspect the existing dashboard and recommend a focused
+implementation plan for priority and due-date controls and task-card
+display. Application inspection is read-only.
+
+Context
+
+I accepted the API evidence checkpoint after it was committed and
+pushed to origin/v2-dev. PROJECT_MILESTONES.md should show 9 of 14
+complete (64%). The next approved milestone covers priority and
+due-date controls for task creation and editing, plus display of
+both fields on task cards.
+
+Inspect the current implementation
+
+1. Read PROJECT_MILESTONES.md, prompt-chain-history.md, and README.md.
+   Locate the dashboard HTML, JavaScript, and relevant CSS. Use the
+   actual repo paths. Inspect the existing GET, POST, and PUT task
+   handlers in server.js only as needed to confirm the API contract.
+
+2. Trace the create flow from the form fields to the POST request
+   and the resulting task card. Identify the form IDs, submit
+   handler, payload, error handling, and how the list refreshes.
+
+3. Trace the edit flow from clicking Edit through prefilled values,
+   saving, and refreshing the card. Identify the current PUT payload
+   and the title, description, and status behavior to preserve.
+
+4. Trace how GET results become task cards. Identify the rendering
+   function, where priority and due date could be displayed, and
+   which existing styles or controls can be reused. Note any shared
+   rendering logic that also affects search, status filters, or counts.
+
+5. Confirm the API values for priority and due_date. Explain how a
+   date input should prefill a saved YYYY-MM-DD value, and how the
+   edit form should represent an intentionally cleared date versus
+   an omitted field. Identify any date formatting that could shift
+   the displayed day. Confirm behavior from the current code.
+
+Report
+
+- Give a compact table for Create, Edit, and Display with the actual
+  file, function or selector, current behavior, and proposed change.
+- Recommend the smallest coherent implementation scope. Explain
+  which files need edits and which existing behavior needs retesting.
+- Give a short browser verification plan covering creation, card
+  display, editing, clearing a saved due date, and an existing task
+  with no due date. Include any relevant regression checks.
+- Flag decisions or uncertainties that need my approval. Leave
+  priority filtering, new sorting, overdue highlighting, and new
+  summary counts for the later milestone.
+
+Milestone and Git tracker
+
+Keep the frontend milestone unchecked and progress at 64%. You may
+record that inspection is complete and implementation awaits my
+approval. Preserve the approved checklist and plan change log.
+
+Use the accepted API closeout handoff and read-only Git checks to
+reconcile the existing Git & GitHub Tracker. Record the actual
+closeout commit ID, verified push, staged-review evidence, and
+performer where supported. Count each confirmed event once and
+apply the existing badge rules. Inspection itself earns no Git
+credit. Report any details you cannot confirm.
+
+Scope and stopping point
+
+Modify only PROJECT_MILESTONES.md for the documentation updates above
+and prompt-chain-history.md to append this entire prompt verbatim.
+Follow the existing numbering and format, preserve prior entries,
+skip an identical duplicate, and verify the appended text.
+
+Do not edit application files, run API requests, create test data,
+stage, commit, push, or start implementation. Report your findings,
+proposed changes, tracker updates, and prompt entry number. Stop
+and wait for my approval.
+
+
+---
+
+## #35 Implement priority and due-date UI controls
+
+Act as my frontend development partner for the CICD Student Task
+Manager on v2-dev. Implement the approved priority and due-date UI
+using your read-only inspection in prompt-history entry #34.
+
+Read PROJECT_MILESTONES.md, entry #34, and the three dashboard files
+before editing. Reuse the existing vanilla HTML, CSS, and JavaScript
+and the current POST, PUT, and GET task APIs.
+
+1. Create form
+
+In public/dashboard.html, add a labeled Priority select with Low,
+Medium, and High, with Medium selected by default. Add a labeled,
+optional Due date input using type="date".
+
+In public/dashboard.js, send priority and due_date with the existing
+POST payload. Send the date input's YYYY-MM-DD value as entered, or
+null when blank. Preserve existing title and description validation,
+error messages, and task-list refresh behavior. After a successful
+save, the form should reset to Medium and a blank due date.
+
+2. Inline edit form
+
+In openEditMode(), add labeled priority and due-date controls.
+Prefill both from the task. A null due date should open as a blank
+input. Preserve the title, description, and status fields, their
+validation, and the existing Save and Cancel behavior.
+
+Include both new fields in the PUT payload. Send explicit null when
+the user clears a saved date so the API clears it. A date left as-is
+should retain its exact value. Preserve the existing error feedback
+and reload the task list after a successful update.
+
+3. Task cards and styling
+
+In createTaskElement(), show the Low, Medium, or High badge next to
+the status badge. Keep the priority readable as text and use the
+existing visual style. Make sure both badges can wrap on narrow screens.
+
+Show a saved date as "Due: YYYY-MM-DD" and a null date as "No due date".
+Display the date string directly to preserve the saved calendar day.
+Use the existing safe DOM rendering pattern for dynamic text.
+
+Scope and verification
+
+Application edits are limited to public/dashboard.html,
+public/dashboard.js, and public/style.css. Preserve the existing
+search, status filter, four summary counts, delete, and session
+redirect. Leave priority filtering, new sorting, overdue highlighting,
+and new summary counts for their later milestone. Do not change API
+handlers, SQLite, dependencies, or unrelated files.
+
+Run node --check public/dashboard.js and git diff --check, then
+review the application diff. Report the actual results and the
+files changed. Leave manual browser verification to me.
+
+Milestone and Git tracking
+
+In PROJECT_MILESTONES.md, record the implementation and actual
+automated checks. If those checks pass, set the current milestone
+status to "Implemented, pending Leo's browser verification."
+Leave its checkbox unchecked and progress at 9 of 14 (64%).
+Preserve the approved checklist, earlier evidence, and change log.
+
+In the existing Git tracker, add or update the row for this UI
+change. Record the syntax check as an Aggi check in the notes.
+Keep manual testing, staged review, commit, and GitHub status
+pending. Preserve prior tallies and badges.
+
+Prompt history
+
+Append this entire prompt verbatim to prompt-chain-history.md.
+Follow the existing numbering and format, preserve earlier entries,
+skip an identical duplicate, and verify the appended text.
+
+The two Markdown records are the only authorized documentation edits.
+Report the implementation summary, check results, milestone status,
+and prompt-history entry number. Do not stage, commit, or push. Stop
+after implementation and documentation and wait for my browser results.
+
+
+---
+
+## #36 Diagnose due-date validation and silent Save issue
+
+Act as my QA partner on v2-dev. Diagnose a due-date validation
+issue in the Student Task Manager. Keep application inspection
+read-only.
+
+My browser results:
+- A partially filled date shows an error.
+- Complete dates with years 0100 through 9999 were accepted.
+- For a complete date with a year of 0099 or earlier, clicking
+  Save appeared to do nothing and showed no visible error.
+- The other browser checks passed.
+
+Read PROJECT_MILESTONES.md and the latest frontend prompt entries.
+Inspect public/dashboard.html, public/dashboard.js, and the
+due-date validation used by POST and PUT in server.js.
+
+Trace Add Task and inline Edit separately. Identify where native
+date validation can block submission, what value the handler sends,
+how the server validates years below 0100, and where each handler
+displays a failed API response. Check specifically whether Date.UTC()
+is called with a numeric year and could explain the cutoff.
+
+Give me a simple DevTools Network check using 0099-01-15 and
+0100-01-15 to tell whether Save sends a request. Explain what to
+look for if no request appears or if the server returns 400.
+Label any cause that still needs browser confirmation. Recommend
+the smallest fix once the cause is confirmed. Preserve blank dates
+and valid past dates, and propose no new year limits in this step.
+
+In PROJECT_MILESTONES.md, record my results and the silent Save
+issue as pending diagnosis. Leave the frontend milestone unchecked
+at 9 of 14 complete (64%). Preserve the Git tracker and its tallies.
+Append this entire prompt verbatim to prompt-chain-history.md using
+the existing format and next entry number.
+
+Modify only those two Markdown files. Do not run API requests,
+write test data, edit application code, stage, commit, or push.
+Report your findings and stop for my review.
+
+
+---
+
+## #37 Fix due-date validation and inline edit error feedback
+
+Act as my development partner for the CICD Student Task Manager on
+v2-dev. Fix due-date validation and inline edit error feedback.
+
+Read PROJECT_MILESTONES.md, prompt-history entry #36, and the relevant
+POST and PUT handlers in server.js and inline editor in
+public/dashboard.js before editing.
+
+I manually confirmed in DevTools that saving 0099-01-15 in inline
+Edit sent a PUT request and returned 400. The error appeared in the
+dashboard banner above the visible area. Saving 0100-01-15 succeeded.
+
+1. Fix calendar validation in server.js
+
+Use one shared date-validation helper for POST and PUT. Keep the
+existing four-digit YYYY-MM-DD format. Reject year 0000, as the
+current validator does, and accept real dates in years 0001–9999.
+
+Construct the date with new Date(0) and set the year, month, and day
+together using setUTCFullYear(year, month - 1, day). Compare all three
+UTC components against the input to catch impossible dates. Avoid
+Date.UTC(year, ...) and avoid correcting the year after constructing
+the month and day, since normalization can affect leap-day checks.
+
+Keep valid past and future dates, existing error messages, and null
+handling. Preserve the current PUT behavior: if due_date is omitted,
+keep the saved date; if it is explicitly null, clear the saved date.
+Keep single and bulk POST behavior, transactions, and ownership checks.
+
+2. Show save errors in the inline edit form
+
+Add an accessible error message area near the inline Save and Cancel
+buttons, using the existing styling where possible. For a rejected PUT,
+show the API's error there. For a network failure, show a clear fallback
+message there. Render error text safely and clear the previous message
+when the user retries.
+
+After a failed save, keep the form open with the user's entries intact.
+Preserve successful-save refresh, Cancel, native date validation, and
+existing session handling. Leave the Add Task error display as it is.
+
+3. Verify and document
+
+Run node --check server.js, node --check public/dashboard.js, and
+git diff --check. Review the diff and report actual results. Leave
+manual Postman and browser verification to me.
+
+Modify only server.js, public/dashboard.js, PROJECT_MILESTONES.md,
+and prompt-chain-history.md. Record the fix and actual checks in the
+existing milestone. Keep it unchecked at 9 of 14 complete (64%)
+pending my retest. Preserve the Git tracker and its tallies.
+
+Append this entire prompt verbatim to prompt-chain-history.md using
+the next entry number and existing format. Verify the appended text.
+Report the changes, checks, and entry number. Do not stage, commit,
+push, or start the next milestone. Stop for my manual verification.
+
+
+---
+
+## #38 Close priority and due-date UI milestone
+
+add that staging to the git tracker in milestones then: Act as my QA and documentation partner for Student Task Manager on
+v2-dev. Close the approved milestone for priority and due-date controls
+in task creation and editing, and display of both fields on task cards.
+
+Read PROJECT_MILESTONES.md and prompt-chain-history.md. Use the UI
+implementation, entry #36 (diagnosis), and the subsequent fix entry
+as context. Use the actual entry numbers when linking records.
+
+Manual verification confirmed by Leo
+
+- The original browser checklist passed for task creation, priority
+  and due-date display, inline editing and Cancel, clearing a date,
+  status changes and counts, form validation, search, filtering,
+  and deletion. A past date is valid input.
+- After the fix, inline edits saved 0099-01-15 and 0100-01-15.
+  The dates persisted after reload, and clearing a date also persisted.
+- POST accepted the valid early leap date 0004-02-29. POST rejected
+  0001-02-29, and PUT rejected 2026-02-30. The follow-up GET confirmed
+  the rejected update left the saved date intact.
+- Saving an edit for a disposable task deleted in another tab returned
+  404. The error appeared beside Save and the inline editor stayed open.
+
+Milestone and dashboard
+
+Check off only the existing priority and due-date UI milestone.
+Summarize the manual results and the date-validation and inline-error
+fixes in Verification Notes. Attribute manual checks to Leo and list
+any separately recorded Aggi checks with their actual results.
+
+Link any relevant browser screenshots that exist using their actual
+filenames. If a required submission view still needs a capture, note
+it as pending evidence. Do not claim a screenshot was captured or
+inspected without evidence.
+
+Recalculate the dashboard from the checklist. Expect 10 complete,
+4 remaining, 14 total, and 71%. Set the priority and due-date UI as
+last completed. Set the existing priority filtering, sorting, overdue
+highlighting, and six summary counts milestone as next, awaiting
+approval to proceed. Preserve the checklist wording and order,
+previous evidence, and plan change log.
+
+Git & GitHub Tracker
+
+Update the existing UI row to reflect Leo's confirmed browser and
+Postman checks, including the date-validation and inline-error fix.
+Keep one row for this checkpoint unless the repo already tracks the
+fix separately. Apply the current tally and badge rules without
+double-counting. Use read-only Git checks where useful. Record staged
+review, commit ID, and GitHub status only if supported by evidence
+for this checkpoint. Leave unconfirmed steps pending.
+
+Scope and prompt history
+
+Modify only PROJECT_MILESTONES.md and prompt-chain-history.md.
+Append this entire prompt verbatim to the next numbered history
+entry, including the final stop instruction. Follow the existing
+format, preserve earlier entries, skip an identical duplicate, and
+verify the appended text.
+
+Report the dashboard totals, tracker changes, screenshot evidence
+and any gaps, and the prompt-history entry number. Do not edit
+application files, rerun tests, stage, commit, push, or begin the
+next milestone. Stop after documentation.
+
+
+---
+
+## #39 Audit API screenshot evidence read-only
+
+Act as my read-only repository reviewer for Student Task Manager V2. I’m checking whether the API screenshot evidence is complete before moving on to the next milestone.
+
+Inspect the current repo. Report the active branch and short HEAD commit so I can identify the state you reviewed. Read PROJECT_MILESTONES.md, the relevant entries in prompt-chain-history.md, and any other project records that document API verification. Inventory screenshots/api/ and any other repo locations those records identify for API evidence.
+
+Use these nine checks from Section 6 of Somya Barolia’s Student Task Manager assignment to organize your report:
+
+1. Create a task with priority and due date.
+2. Retrieve all tasks for the logged-in user.
+3. Update task priority.
+4. Update task due date.
+5. Update task status.
+6. Delete a task.
+7. Submit invalid task data and verify validation.
+8. Access tasks without authentication and verify rejection.
+9. Confirm that one user cannot access another user's tasks.
+
+Section 6 asks for evidence showing the API method, endpoint, request body when applicable, response, and status code. Sections 9 and 12 call for API testing screenshots from Postman or PowerShell.
+
+For each of the nine checks, report:
+
+- Whether the project records say it was performed and where that is documented.
+- The exact repo-relative path of every saved screenshot that may support it, including any image you find that the records do not mention.
+- Whether you personally opened the image. If you did, state which method, endpoint, request body if applicable, response, and status code are visible. If the image does not establish the test context, such as which account was signed in, say what the project records establish and what remains unclear.
+- Whether the evidence is visually confirmed, saved but not visually verified, documented without a located screenshot, or not located. A filename alone is not proof of what an image shows.
+
+For any unresolved check, inspect the existing routes and relevant test notes to report the Postman settings supported by this project. Give the method, URL or URL template, session/account setup, required headers or body if applicable, and expected response/status if verified from the code or notes. Cite where you got those details. Use placeholders for account credentials, session values, and task IDs. Flag any settings you cannot establish.
+
+Finish with a short summary of checks with confirmed evidence and checks that still need an image reviewed or captured. Flag any disagreement between the files and the milestone tracker.
+
+Stop after reporting. Do not run API requests, edit files, change branches, stage, commit, push, or update the milestone or Git tracker. Keep this pass read-only and leave verbatim prompt logging pending for the next authorized write.
+
+---
+
+## #40 Update API evidence, Git tracker, and frontend pickup point
+
+Act as my coding assistant for Student Task Manager V2. Use your latest API screenshot audit and my manual Git confirmation below to update the project records. Then inspect the current frontend and tell me exactly where to resume. This is a documentation update and read-only frontend inspection.
+
+Authorized edits: PROJECT_MILESTONES.md and prompt-chain-history.md only. Both may already contain local changes. Preserve those changes and all existing staged work. Do not edit application code, run API requests, stage, commit, push, or switch branches.
+
+1. Verify the starting point and protect the password screenshot
+
+   Check the active branch, HEAD, and staged and unstaged status. Your audit reported v2-dev at 7799a20 with local changes. Use the current state and report any differences.
+
+   Verify that screenshots/api/user-B-logged-in.png is absent from the Git index. Leave it on disk and out of Git. Do not copy, link, stage, or reproduce the screenshot or its credential in the documentation or response. If it is staged or tracked, flag that immediately and stop before making edits. Do not change ignore rules.
+
+2. Update the API evidence in PROJECT_MILESTONES.md
+
+   Record that all 9 of 9 API checks in Section 6 of Somya Barolia’s assignment have saved Postman screenshots and that you visually inspected the evidence. Attribute the manual Postman testing to Leo and the screenshot inspection to Aggi. Replace the outdated notes about screenshots being checked only for file existence.
+
+   Preserve the existing evidence links and make sure the tracker identifies which evidence covers each of the nine checks. In particular, confirm that it references:
+   - Check #6, deletion: screenshots/api/08-DELETE-task-200.png
+   - Check #8, unauthenticated access: screenshots/api/09-GET-tasks-unauthenticated-401.png
+   - Check #9, user isolation: screenshots/api/10-PUT-tasks-other-user-404.png
+
+   For check #9, record that the screenshot shows the cross-user PUT returning 404. The test record supplies the context that User B was signed in and User A owned the task.
+
+   Confirm that the API verification milestone is checked. If it is already checked, update its evidence without counting it twice. Recompute the Progress Dashboard from the actual checklist, preserve the approved milestone order, and keep frontend milestones pending wherever manual verification is still outstanding.
+
+3. Update the Git & GitHub Tracker
+
+   I personally staged and reviewed the diffs for these two commits before we started tracking that activity in PROJECT_MILESTONES.md:
+   - 8de4406 — SQLite migration for priority and due_date
+   - 38730e2 — Extend GET and POST /api/tasks
+
+   Mark “Staged & reviewed” as confirmed for both rows and attribute the confirmation to Leo. Update the staged-review tally and any badge status those confirmations affect under the existing rules. Count each review once. Preserve the existing test, commit, and push records. Keep Git tallies separate from assignment progress.
+
+4. Log both prompts verbatim
+
+   In prompt-chain-history.md, append the previous read-only API screenshot audit query first and this update prompt second. Use the next available entry numbers and follow the existing format. Preserve the full wording, including the numbered instructions and constraints. Check for existing entries before appending so each prompt appears once. If you cannot retrieve the exact previous query from this conversation, flag that gap and do not reconstruct it or mark it logged.
+
+5. Identify the exact frontend pickup point
+
+   Read the next approved frontend milestone and inspect the current staged and unstaged frontend changes. Trace the relevant controls in public/dashboard.html through their event handlers, API calls, and rendering in public/dashboard.js, along with applicable styles in public/style.css. Read other files only as needed to establish how the current frontend works.
+
+   Identify what is already implemented in the local changes, what has confirmed manual test evidence, and the first incomplete or unverified item in the approved plan. Reference the relevant file, control ID or function, and line if available. Tell me exactly what to do first. If the feature is already implemented, give me the first browser check and its expected result. If implementation is incomplete, identify the smallest remaining change and the files it touches. Record that pickup point in the milestone tracker.
+
+Before stopping, review the documentation diff against the starting state. Confirm that only the two authorized documents changed during this task, the existing staged work was preserved, and the password screenshot remains outside Git. Report the 9/9 evidence status, updated milestone and Git tallies, both prompt entry numbers or any logging gap, and the exact frontend pickup point. Stop before implementing or testing the frontend.
+
+
+---
+
+## #41 Implement priority filter and task sorting controls
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #40. Implement only the priority filter and task sorting portion of Milestone #11, then stop for my manual browser verification.
+
+Starting point
+
+The priority and due-date create/edit controls and task-card display are already implemented and manually verified. The dashboard currently has live search and a status filter. Inspect the current branch, staged and unstaged diffs, and the relevant dashboard code before editing. Use the current working files as your baseline and preserve the existing staged checkpoint. If the branch or code differs materially from the handoff, report the difference before editing.
+
+Authorized scope
+
+- public/dashboard.html and public/dashboard.js for implementation
+- PROJECT_MILESTONES.md and prompt-chain-history.md for documentation
+
+Keep overdue highlighting and the two additional summary cards for the next Milestone #11 step. Do not stage, commit, push, switch branches, or add screenshot files. Keep the untracked password screenshot outside Git.
+
+Implementation
+
+1. Add an accessible Priority filter beside the existing search and status controls. Provide All priorities, Low, Medium, and High. Default to All priorities.
+2. Add an accessible Sort control with Somya’s four required options: Newest first, Oldest first, Due date – earliest first, and Priority – High to Low. Default to Newest first, consistent with the current task list.
+3. In renderTasks(), apply search, status, and priority together, then sort the matching tasks. Re-render when either new control changes. Reuse the existing task data and rendering flow without mutating the source task array.
+4. Base newest and oldest on task creation order. Verify which field or ordering the current API reliably provides. For due-date sorting, order dated tasks from earliest to latest and place undated tasks last. For priority sorting, use High, Medium, Low. Preserve the existing order for ties. Report the ordering fields you used.
+
+Verification before handoff
+
+Run a JavaScript syntax check and review the diff. Confirm the HTML control IDs match the JavaScript listeners and that your edits did not alter the existing staged diff. Report what you actually checked. Leave browser verification to me.
+
+Give me these browser checks with the expected result for each. Use test tasks with distinct creation order, mixed priorities and statuses, at least two different due dates, and one task without a due date.
+
+1. Default view. All priorities are eligible and newest tasks appear first.
+2. Priority filter. Select High, Medium, and Low in turn. Each shows only matching tasks. All priorities restores the set allowed by the current search and status filters.
+3. Creation order. Switch between Newest first and Oldest first. Tasks with distinct creation order appear in the expected order.
+4. Due-date order. Select Due date – earliest first. Dated tasks appear chronologically and the undated task appears last.
+5. Priority order. Select Priority – High to Low. High comes before Medium, then Low.
+6. Combined controls. Enter a search term and select a status and priority that leave at least two matching tasks. Switch between Newest first and Oldest first. The same matching tasks remain visible in the opposite order. Clear the search and reset the filters to confirm the full list returns.
+
+Documentation and stop
+
+- Append this entire prompt verbatim to prompt-chain-history.md under the next available entry number. Report the entry number.
+- In PROJECT_MILESTONES.md, record that the priority filter and sorting are implemented and awaiting Leo’s manual browser verification. Leave Milestone #11 unchecked and keep the progress count and Git tracker tallies as recorded.
+- Report the files changed, the controls and task fields used, the checks you ran, and my browser checklist. Stop and wait for my results before doing more implementation or Git work.
+
+
+---
+
+## #42 Stage filter/sort checkpoint and implement overdue/summary UI
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-history entry #41 and the approved Milestone #11 plan.
+
+Leo manually completed all six browser checks for priority filtering and sorting. Result: 6/6 passed. Leo also added one screenshot under screenshots/browser/ covering Somya’s Section 9 items #21, “Search and filtering functionality,” and #22, “Sorting functionality.” Use this confirmation as the basis for the first checkpoint.
+
+1. Record, stage, and review the verified checkpoint
+
+- Inspect the current branch, HEAD, working-tree diff, and staged diff. Preserve previously staged work. Confirm that screenshots/api/user-B-logged-in.png is outside the Git index and leave it out of Git and the submission.
+- Locate the actual screenshot under screenshots/browser/. The suggested filename was 21-22-search-filter-due-date-sort.webp. Use the actual filename if it differs. Open it and verify that it shows the `java` search, In Progress status, High priority, and Due date – earliest first, with the December 19 task above the January 20 task. Record its exact repo-relative path against both #21 and #22. If the file is missing or differs from that description, report what you found and leave the screenshot evidence pending.
+- Update PROJECT_MILESTONES.md with Leo’s six browser passes: default view, priority filtering, newest/oldest order, due-date order, priority order, and combined search/status/priority/sort. Keep Milestone #11 open for the overdue and summary-card work and its manual checks.
+- Append this prompt verbatim to prompt-chain-history.md under the next available entry number.
+- Stage only the verified priority-filter and sorting changes, the confirmed browser screenshot, and the related milestone and prompt-history updates. Review the relevant hunks first, since the dashboard and documentation files already contain staged changes. Use explicit paths or selective staging as appropriate. Leave unrelated unstaged changes alone.
+- Review the staged diff and staged file list. Update the Git & GitHub Tracker for Leo’s manual pass and your confirmed staged-diff review, using the existing tally rules and counting the checkpoint once. Stage the related tracker update and confirm the final staged diff. Leave commit and push pending.
+
+2. Implement the remaining Milestone #11 dashboard changes
+
+After the staged checkpoint is reviewed, use the current dashboard as the baseline. Limit application edits to public/dashboard.html, public/dashboard.js, and public/style.css.
+
+- Add Overdue Tasks and High Priority Tasks summary cards alongside Total, Pending, In Progress, and Completed.
+- Highlight an overdue task when its due date is before today and its status is not Completed. A task due today or without a due date is not overdue. Compare the stored calendar date against the browser’s local calendar date so timezone conversion does not shift the day. Use a visible overdue label or indicator in addition to color.
+- Use the same overdue rule for task cards and the Overdue Tasks count. Count High Priority Tasks by the task’s High priority, with no additional status condition. Compute both new counts from the same task collection as the existing summary cards. Reuse the current dashboard refresh flow so all six counts update after adding, editing, or deleting a task.
+- Preserve the verified search, status filtering, priority filtering, and four sort options. Keep this work within Milestone #11. Leave the new application changes unstaged.
+
+3. Verify and hand back to Leo
+
+Run the JavaScript syntax check, review the staged and unstaged diffs, and confirm the second phase did not change the staged checkpoint. Update PROJECT_MILESTONES.md to record that the overdue and summary-card work is implemented and awaiting manual browser verification. Leave that follow-up note unstaged. Keep Milestone #11 unchecked and leave the assignment progress count unchanged.
+
+Give Leo a short browser checklist with expected results for:
+
+- A past-due task that is not Completed shows the overdue indicator and contributes to the Overdue Tasks count.
+- A completed past-due task, a task due today, and a task without a due date do not show the overdue indicator or contribute to the Overdue Tasks count.
+- All six summary cards display correctly. Adding, editing, and deleting a test task update the applicable counts. Include changing a past-due task to Completed and changing a task’s priority to or from High.
+- Search, status, priority filtering, and sorting still work together.
+- During verification, capture the assignment evidence for #16, “Dashboard with all summary cards,” and #19, “Overdue task highlighting.”
+
+Report the actual screenshot path and its evidence status, the prompt entry number, the staged checkpoint and tracker updates, the new unstaged files, and the checks you ran. Stop for Leo’s manual browser verification. Do not commit, push, or mark Milestone #11 complete.
+
+
+---
+
+## #43 Close Milestone #11 and stage verified checkpoint
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-history entry #42. Close Milestone #11 using my manual browser sign-off, verify the two new screenshots, and prepare the staged checkpoint for review.
+
+Verified starting point
+
+I manually tested the overdue and summary-card changes in the browser. All checks passed. Past-due open tasks show the overdue badge and styling. Completed past-due tasks, tasks due today, and tasks without a due date are excluded. All six cards show the correct counts and refresh after add, edit, and delete. Changing status or priority updates the applicable counts. Search, status, priority filtering, and sorting still work together. The earlier priority-filter and sorting checks passed 6/6.
+
+1. Verify and record screenshot evidence
+
+Inspect screenshots/browser/ for:
+- #16, Dashboard with all summary cards: 16-dashboard-all-summary-cards.webp
+- #19, Overdue task highlighting: 19-overdue-task-highlighting.webp
+
+Use the actual filename and extension on disk, including .png if applicable. Open both images. Verify that #16 visibly shows all six cards and that #19 shows a past-due open task with an Overdue badge and highlighting. Link the exact repo-relative paths in PROJECT_MILESTONES.md. Preserve the existing #21–22 link. If either new screenshot is missing or unsuitable, report the exact gap and leave that evidence pending.
+
+2. Close Milestone #11 and log the prompt
+
+Record my manual browser pass in PROJECT_MILESTONES.md. Attribute the browser verification to Leo and the screenshot inspection to Aggi. Confirm all approved Milestone #11 criteria are met, then check it off and refresh the Progress Dashboard. If the previous 10 of 14 count still holds, expect 11 of 14 complete, 3 remaining, and 79% after rounding. Keep the full browser-flow milestone open.
+
+Append this prompt verbatim to prompt-chain-history.md as the next entry. Use #43 if it is still the next available number.
+
+3. Stage and review the verified checkpoint
+
+Inspect the branch, HEAD, and staged and unstaged diffs before staging. Review the actual patch contents, including the existing staged server.js and public/style.css hunks, and report what those earlier hunks contain. Preserve existing staged work. If a pre-existing staged hunk falls outside the approved checkpoint or its purpose is unclear, flag it before calling the index ready.
+
+Stage only the verified Milestone #11 dashboard changes, the two verified browser screenshots, and the related documentation updates. Use explicit paths or selective hunks as needed. Keep screenshots/api/user-B-logged-in.png outside the Git index and submission. Review the resulting staged patch and file list and run the JavaScript syntax check and staged whitespace check.
+
+Record the manual pass and staged review in the Git & GitHub Tracker according to its counting rules. Preserve prior entries and avoid counting the same staged checkpoint twice. Leave commit and push pending.
+
+Report the two evidence links, the prompt entry number, the updated progress and Git tallies, and exactly what is staged. Identify the first step of the next approved milestone, the full browser-flow test and remaining screenshot evidence. Stop before committing, pushing, or starting that milestone. This is a verification, documentation, and staging step. Application code edits are outside scope.
+
+
+---
+
+## #44 Commit and push verified dashboard checkpoint
+
+Act as my coding assistant for Student Task Manager V2. Continue from prompt-chain entry #43. I approve committing the verified dashboard checkpoint and pushing it to origin/v2-dev. Stop after confirming the push. Do not start Milestone #12 or the full browser-flow test.
+
+1. Confirm the checkpoint before committing
+
+- Verify the repo, current branch v2-dev, HEAD, working-tree status, and staged patch. Confirm that the staged checkpoint contains the nine expected files:
+  - PROJECT_MILESTONES.md
+  - prompt-chain-history.md
+  - public/dashboard.html
+  - public/dashboard.js
+  - public/style.css
+  - server.js
+  - screenshots/browser/16-dashboard-all-summary-cards.png
+  - screenshots/browser/19-overdue-task-highlighting.png
+  - screenshots/browser/21-22-search-filter-due-date-sort.png
+- Confirm that the earlier server.js date-validation fix and Milestone #10 styling are the approved hunks described in your #43 report. Inspect the actual staged patch. Preserve any unrelated unstaged or untracked files. If the staged contents differ materially from the approved checkpoint, report the difference and stop before committing.
+- Confirm that screenshots/api/user-B-logged-in.png and screenshots/api/User-A-task-19.png are outside the index and excluded from the commit. Use explicit paths when staging and do not use git add .
+- Confirm that Milestone #11 is checked, the progress dashboard shows 11 of 14, and Milestone #12 is still open. Append this prompt verbatim to prompt-chain-history.md as the next entry, using #44 if available, and stage only that intended documentation update.
+- Run node --check public/dashboard.js, node --check server.js, and git diff --cached --check. Confirm origin/v2-dev has no remote changes that would prevent a normal fast-forward push.
+
+2. Commit, push, and verify
+
+- Make one commit for the approved staged checkpoint. Suggested message: Complete V2 dashboard filtering, sorting, and summaries
+- Verify the resulting commit ID and file list, then push normally to origin v2-dev. Do not force-push, merge, or open a pull request.
+- Verify that the remote v2-dev ref points to the same commit as local HEAD. If the push fails or the remote ref differs, report the exact result and leave the push unconfirmed in the tracker.
+
+3. Record the verified Git result and stop
+
+- Update PROJECT_MILESTONES.md with the verified commit ID and push result. Count the commit and confirmed push once, even if the commit covers multiple tracker rows. Keep Git tallies separate from assignment progress.
+- Leave this post-push tracker update local and unstaged so the recorded SHA refers to the checkpoint just pushed. Do not create a second commit.
+- Report the prompt entry number, commit ID, verified remote branch, final Git tallies, and any local changes still pending. Stop before starting Milestone #12.

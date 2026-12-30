@@ -274,6 +274,24 @@ app.get('/api/tasks', (req, res) => {
   }
 });
 
+// Validate YYYY-MM-DD calendar dates across years 0001-9999 without 1900+ year mapping
+function isValidDateString(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return false;
+  }
+  const [year, month, day] = dateStr.split('-').map(Number);
+  if (year < 1) {
+    return false;
+  }
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
 // Create one or multiple tasks for the currently logged-in student
 app.post('/api/tasks', (req, res) => {
   try {
@@ -295,19 +313,6 @@ app.post('/api/tasks', (req, res) => {
     const rawTasks = isBulk ? req.body.tasks : [req.body];
     const cleanTasks = [];
     const allowedPriorities = ['Low', 'Medium', 'High'];
-
-    const isValidDateString = (dateStr) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-        return false;
-      }
-      const [year, month, day] = dateStr.split('-').map(Number);
-      const date = new Date(Date.UTC(year, month - 1, day));
-      return (
-        date.getUTCFullYear() === year &&
-        date.getUTCMonth() === month - 1 &&
-        date.getUTCDate() === day
-      );
-    };
 
     for (let i = 0; i < rawTasks.length; i++) {
       const item = rawTasks[i];
@@ -475,19 +480,6 @@ app.put('/api/tasks/:id', (req, res) => {
         message: 'Priority must be Low, Medium, or High.',
       });
     }
-
-    const isValidDateString = (dateStr) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-        return false;
-      }
-      const [year, month, day] = dateStr.split('-').map(Number);
-      const date = new Date(Date.UTC(year, month - 1, day));
-      return (
-        date.getUTCFullYear() === year &&
-        date.getUTCMonth() === month - 1 &&
-        date.getUTCDate() === day
-      );
-    };
 
     if (
       due_date !== undefined &&

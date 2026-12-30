@@ -9,13 +9,19 @@ const totalCountEl = document.getElementById('total-count');
 const pendingCountEl = document.getElementById('pending-count');
 const inProgressCountEl = document.getElementById('in-progress-count');
 const completedCountEl = document.getElementById('completed-count');
+const highPriorityCountEl = document.getElementById('high-priority-count');
+const overdueCountEl = document.getElementById('overdue-count');
 
 const taskForm = document.getElementById('task-form');
 const taskTitleInput = document.getElementById('task-title');
 const taskDescriptionInput = document.getElementById('task-description');
+const taskPrioritySelect = document.getElementById('task-priority');
+const taskDueDateInput = document.getElementById('task-due-date');
 
 const searchInput = document.getElementById('search-input');
 const statusFilter = document.getElementById('status-filter');
+const priorityFilter = document.getElementById('priority-filter');
+const sortSelect = document.getElementById('sort-select');
 const taskListEl = document.getElementById('task-list');
 
 // Store tasks in memory so search and filter work without extra API calls
@@ -45,25 +51,61 @@ function getStatusClass(status) {
   return 'status-pending';
 }
 
-// Update the four summary cards
+// Map task priority to the matching CSS badge class
+function getPriorityClass(priority) {
+  if (priority === 'High') {
+    return 'priority-high';
+  }
+  if (priority === 'Low') {
+    return 'priority-low';
+  }
+  return 'priority-medium';
+}
+
+// Return browser's local calendar date as YYYY-MM-DD without UTC shift
+function getLocalTodayDateString() {
+  const now = new Date();
+  const year = String(now.getFullYear()).padStart(4, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// A task is overdue only when due_date is strictly before local today and not Completed
+function isTaskOverdue(task, todayStr = getLocalTodayDateString()) {
+  if (!task.due_date || task.status === 'Completed') {
+    return false;
+  }
+  return task.due_date < todayStr;
+}
+
+// Update the six summary cards
 function updateSummary(tasks) {
+  const todayStr = getLocalTodayDateString();
   const total = tasks.length;
   const pending = tasks.filter((task) => task.status === 'Pending').length;
   const inProgress = tasks.filter(
     (task) => task.status === 'In Progress'
   ).length;
   const completed = tasks.filter((task) => task.status === 'Completed').length;
+  const highPriority = tasks.filter(
+    (task) => (task.priority || 'Medium') === 'High'
+  ).length;
+  const overdue = tasks.filter((task) => isTaskOverdue(task, todayStr)).length;
 
   totalCountEl.textContent = total;
   pendingCountEl.textContent = pending;
   inProgressCountEl.textContent = inProgress;
   completedCountEl.textContent = completed;
+  highPriorityCountEl.textContent = highPriority;
+  overdueCountEl.textContent = overdue;
 }
 
 // Build a single task card using safe DOM methods (no innerHTML)
 function createTaskElement(task) {
+  const overdue = isTaskOverdue(task);
   const item = document.createElement('article');
-  item.className = 'task-item';
+  item.className = overdue ? 'task-item task-overdue' : 'task-item';
 
   const content = document.createElement('div');
   content.className = 'task-content';
@@ -75,12 +117,30 @@ function createTaskElement(task) {
   titleEl.className = 'task-title';
   titleEl.textContent = task.title;
 
+  const badgesEl = document.createElement('div');
+  badgesEl.className = 'task-badges';
+
+  const taskPriority = task.priority || 'Medium';
+  const priorityBadge = document.createElement('span');
+  priorityBadge.className = `status-badge ${getPriorityClass(taskPriority)}`;
+  priorityBadge.textContent = taskPriority;
+
   const statusBadge = document.createElement('span');
   statusBadge.className = `status-badge ${getStatusClass(task.status)}`;
   statusBadge.textContent = task.status;
 
+  badgesEl.appendChild(priorityBadge);
+  badgesEl.appendChild(statusBadge);
+
+  if (overdue) {
+    const overdueBadge = document.createElement('span');
+    overdueBadge.className = 'status-badge overdue-badge';
+    overdueBadge.textContent = 'Overdue';
+    badgesEl.appendChild(overdueBadge);
+  }
+
   topRow.appendChild(titleEl);
-  topRow.appendChild(statusBadge);
+  topRow.appendChild(badgesEl);
   content.appendChild(topRow);
 
   if (task.description) {
@@ -89,6 +149,11 @@ function createTaskElement(task) {
     descEl.textContent = task.description;
     content.appendChild(descEl);
   }
+
+  const dueEl = document.createElement('p');
+  dueEl.className = overdue ? 'task-date task-date-overdue' : 'task-date';
+  dueEl.textContent = task.due_date ? `Due: ${task.due_date}` : 'No due date';
+  content.appendChild(dueEl);
 
   const dateEl = document.createElement('p');
   dateEl.className = 'task-date';
@@ -164,6 +229,44 @@ function openEditMode(taskItemEl, task) {
   statusGroup.appendChild(statusLabel);
   statusGroup.appendChild(statusSelect);
 
+  const editRow = document.createElement('div');
+  editRow.className = 'form-row';
+
+  const priorityGroup = document.createElement('div');
+  priorityGroup.className = 'form-group';
+  const priorityLabel = document.createElement('label');
+  priorityLabel.textContent = 'Priority';
+  const prioritySelect = document.createElement('select');
+  const currentPriority = task.priority || 'Medium';
+  ['Low', 'Medium', 'High'].forEach((priorityOption) => {
+    const option = document.createElement('option');
+    option.value = priorityOption;
+    option.textContent = priorityOption;
+    if (currentPriority === priorityOption) {
+      option.selected = true;
+    }
+    prioritySelect.appendChild(option);
+  });
+  priorityGroup.appendChild(priorityLabel);
+  priorityGroup.appendChild(prioritySelect);
+
+  const dueDateGroup = document.createElement('div');
+  dueDateGroup.className = 'form-group';
+  const dueDateLabel = document.createElement('label');
+  dueDateLabel.textContent = 'Due Date';
+  const dueDateInput = document.createElement('input');
+  dueDateInput.type = 'date';
+  dueDateInput.value = task.due_date || '';
+  dueDateGroup.appendChild(dueDateLabel);
+  dueDateGroup.appendChild(dueDateInput);
+
+  editRow.appendChild(priorityGroup);
+  editRow.appendChild(dueDateGroup);
+
+  const editErrorEl = document.createElement('div');
+  editErrorEl.className = 'message error hidden';
+  editErrorEl.setAttribute('role', 'alert');
+
   const actions = document.createElement('div');
   actions.className = 'task-actions';
 
@@ -184,37 +287,90 @@ function openEditMode(taskItemEl, task) {
   editForm.appendChild(titleGroup);
   editForm.appendChild(descGroup);
   editForm.appendChild(statusGroup);
+  editForm.appendChild(editRow);
+  editForm.appendChild(editErrorEl);
   editForm.appendChild(actions);
 
   editForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     clearMessage();
+    editErrorEl.textContent = '';
+    editErrorEl.classList.add('hidden');
 
-    await handleUpdateTask(task.id, {
+    const result = await handleUpdateTask(task.id, {
       title: titleInput.value.trim(),
       description: descInput.value.trim(),
       status: statusSelect.value,
+      priority: prioritySelect.value,
+      due_date: dueDateInput.value ? dueDateInput.value : null,
     });
+
+    if (result && !result.ok) {
+      editErrorEl.textContent = result.message;
+      editErrorEl.classList.remove('hidden');
+    }
   });
 
   taskItemEl.appendChild(editForm);
 }
 
-// Render tasks after applying both search and status filters
+const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
+
+// Compare tasks by creation timestamp and id (matching GET /api/tasks tie-breaking)
+function compareCreationOrder(a, b, direction) {
+  const createdA = a.created_at || '';
+  const createdB = b.created_at || '';
+  let diff = createdA.localeCompare(createdB);
+  if (diff === 0) {
+    diff = (a.id || 0) - (b.id || 0);
+  }
+  return direction === 'asc' ? diff : -diff;
+}
+
+// Render tasks after applying search, status, and priority filters, then sorting
 function renderTasks() {
   const searchTerm = searchInput.value.trim().toLowerCase();
   const selectedStatus = statusFilter.value;
+  const selectedPriority = priorityFilter.value;
+  const selectedSort = sortSelect.value;
 
   const filteredTasks = allTasks.filter((task) => {
     const matchesStatus =
       selectedStatus === 'All' || task.status === selectedStatus;
+    const taskPriority = task.priority || 'Medium';
+    const matchesPriority =
+      selectedPriority === 'All' || taskPriority === selectedPriority;
     const titleMatch = task.title.toLowerCase().includes(searchTerm);
     const descMatch = (task.description || '')
       .toLowerCase()
       .includes(searchTerm);
     const matchesSearch = !searchTerm || titleMatch || descMatch;
 
-    return matchesStatus && matchesSearch;
+    return matchesStatus && matchesPriority && matchesSearch;
+  });
+
+  filteredTasks.sort((a, b) => {
+    if (selectedSort === 'oldest') {
+      return compareCreationOrder(a, b, 'asc');
+    }
+    if (selectedSort === 'due_asc') {
+      if (!a.due_date && !b.due_date) {
+        return 0;
+      }
+      if (!a.due_date) {
+        return 1;
+      }
+      if (!b.due_date) {
+        return -1;
+      }
+      return a.due_date.localeCompare(b.due_date);
+    }
+    if (selectedSort === 'priority_desc') {
+      const rankA = PRIORITY_RANK[a.priority || 'Medium'] ?? 1;
+      const rankB = PRIORITY_RANK[b.priority || 'Medium'] ?? 1;
+      return rankA - rankB;
+    }
+    return compareCreationOrder(a, b, 'desc');
   });
 
   taskListEl.replaceChildren();
@@ -295,6 +451,8 @@ taskForm.addEventListener('submit', async (event) => {
 
   const title = taskTitleInput.value.trim();
   const description = taskDescriptionInput.value.trim();
+  const priority = taskPrioritySelect.value;
+  const due_date = taskDueDateInput.value ? taskDueDateInput.value : null;
 
   if (!title) {
     showMessage('Please enter a task title.', 'error');
@@ -308,7 +466,7 @@ taskForm.addEventListener('submit', async (event) => {
         'Content-Type': 'application/json',
       },
       credentials: 'include',
-      body: JSON.stringify({ title, description }),
+      body: JSON.stringify({ title, description, priority, due_date }),
     });
 
     if (response.status === 401) {
@@ -346,21 +504,27 @@ async function handleUpdateTask(taskId, updatedData) {
 
     if (response.status === 401) {
       window.location.href = 'index.html';
-      return;
+      return { ok: false, redirected: true };
     }
 
     const data = await response.json();
 
     if (!response.ok) {
-      showMessage(data.message || 'Failed to update task.', 'error');
-      return;
+      return {
+        ok: false,
+        message: data.message || 'Failed to update task.',
+      };
     }
 
     showMessage(data.message || 'Task updated successfully.', 'success');
     await loadTasks();
+    return { ok: true };
   } catch (error) {
     console.error('Update task error:', error);
-    showMessage('Unable to connect to the server to update task.', 'error');
+    return {
+      ok: false,
+      message: 'Unable to connect to the server to update task.',
+    };
   }
 }
 
@@ -401,9 +565,11 @@ async function handleDeleteTask(taskId) {
   }
 }
 
-// 6. Search and status filter listeners
+// 6. Search, filter, and sort listeners
 searchInput.addEventListener('input', renderTasks);
 statusFilter.addEventListener('change', renderTasks);
+priorityFilter.addEventListener('change', renderTasks);
+sortSelect.addEventListener('change', renderTasks);
 
 // 7. Logout via POST /api/logout
 logoutBtn.addEventListener('click', async () => {

@@ -4,32 +4,35 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 ## Progress Dashboard
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜` **64% Complete**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜` **79% Complete**
 
 | Total Milestones | Completed | Remaining |
 | :--------------: | :-------: | :-------: |
-|        14        |     9     |     5     |
+|        14        |    11     |     3     |
 
-- **Last Completed Milestone:** Complete and capture the required API checks, including `DELETE`, validation, unauthenticated access, and user isolation.
-- **Next Milestone:** Add priority and due-date controls to task creation and editing, and display the new fields on task cards. _(Status: Awaiting the next authorized prompt.)_
-- **Work Ahead:** Add priority and due-date UI controls, filtering, sorting, overdue highlighting, and 6 dashboard counts, run full browser tests with screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
+- **Last Completed Milestone:** Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
+- **Next Milestone:** Run the complete browser flow and capture required screenshots. _(Status: Awaiting approval to proceed.)_
+- **Work Ahead:** Run full browser tests with remaining screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
 
 ## 🎮 Git & GitHub Tracker · v2-dev
 
 | Change                                                       |                  🧪 Tested                   | 📦 Staged & reviewed |     💾 Committed      |          🚀 On GitHub           |
 | :----------------------------------------------------------- | :------------------------------------------: | :------------------: | :-------------------: | :-----------------------------: |
-| SQLite migration for `priority` and `due_date` (`db.js`)     | ✅ _(Aggi isolated + student SQLite Viewer)_ |  ⬜ _(Unconfirmed)_  |     ✅ `8de4406`      |    ✅ _(In `origin/v2-dev`)_    |
-| Extend `GET` & `POST /api/tasks` (`server.js`)               |            ✅ _(Student Postman)_            |  ⬜ _(Unconfirmed)_  |     ✅ `38730e2`      |    ✅ _(In `origin/v2-dev`)_    |
+| SQLite migration for `priority` and `due_date` (`db.js`)     | ✅ _(Aggi isolated + student SQLite Viewer)_ |     ✅ _(Leo)_      |     ✅ `8de4406`      |    ✅ _(In `origin/v2-dev`)_    |
+| Extend `GET` & `POST /api/tasks` (`server.js`)               |            ✅ _(Student Postman)_            |     ✅ _(Leo)_      |     ✅ `38730e2`      |    ✅ _(In `origin/v2-dev`)_    |
 | Edit priority and due date via `PUT /api/tasks/:id`          |              ✅ _(Leo Postman)_              |     ✅ _(Aggi)_      | ✅ `d98d676` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Record verified PUT Git checkpoint (`PROJECT_MILESTONES.md`) |               — _(Docs-only)_                |     ✅ _(Aggi)_      | ✅ `a67af7f` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Record API evidence audit & pending checks (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`) |               — _(Docs-only)_                | ⬜ _(Leo: `--check` & `--stat` only)_ | ✅ `386d548` _(Leo)_ | ✅ _(Leo, in `origin/v2-dev`)_ |
+| Close out broader API verification & evidence (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`, 3 API PNGs) |              ✅ _(Leo Postman)_              |              ✅ _(Aggi)_              | ✅ `7799a20` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Add priority & due-date controls, card display, & date/inline-error fix (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, `server.js`) | ✅ _(Aggi checks + Leo browser/Postman)_ | ⬜ _(Staged by Aggi; full diff review pending)_ |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
+| Add priority filter & task sorting (`public/dashboard.html`, `public/dashboard.js`, `21-22-search-filter-due-date-sort.png`) |          ✅ _(Leo 6/6 browser)_           |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
+| Add overdue highlighting & 6 summary cards (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, 2 browser PNGs) |            ✅ _(Leo browser)_             |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
 
-**Confirmed So Far:** `3` tested · `2` staged diff reviews · `5` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`) · `4` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548` to `origin/v2-dev`)
+**Confirmed So Far:** `7` tested · `7` staged diff reviews · `6` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`) · `5` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20` to `origin/v2-dev`)
 
 **Badges:**
 
-- **Earned:** 🔍 **Diff Detective** · 💾 **Clean Commit** · 🚀 **Launch Confirmed**
-- **Pending:** 🔥 **Hat Trick** _(1 of 3 changes has all three confirmed steps: Tested + Staged & reviewed + Committed)_
+- **Earned:** 🔍 **Diff Detective** · 💾 **Clean Commit** · 🚀 **Launch Confirmed** · 🔥 **Hat Trick** _(4 changes have all three confirmed steps: `8de4406`, `38730e2`, `d98d676`, `7799a20`)_
 
 <details>
 <summary>Badge Legend</summary>
@@ -46,9 +49,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `386d548` — _"docs: record API evidence audit and pending checks"_ (after `a67af7f`)
-- **GitHub Push Status:** `origin/v2-dev` matches local `386d548`
-- **Next Action:** Await the next authorized prompt to add priority and due-date controls to task creation and editing and display the new fields on task cards.
+- **Latest Local Milestone Commit:** `7799a20` — _"docs: close out API verification and evidence"_ (after `386d548`)
+- **GitHub Push Status:** `origin/v2-dev` matches local `7799a20`
+- **Next Action:** Review and commit the staged Milestone #10–#11 checkpoint, or proceed to Milestone #12 (run the complete browser flow and capture remaining required screenshots).
 
 ---
 
@@ -63,8 +66,8 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 - [x] Extend and verify POST /api/tasks for single and bulk creation.
 - [x] Extend and verify PUT /api/tasks/:id for priority and due-date edits.
 - [x] Complete and capture the required API checks, including DELETE, validation, unauthenticated access, and user isolation.
-- [ ] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
-- [ ] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
+- [x] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
+- [x] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
 - [ ] Run the complete browser flow and capture required screenshots.
 - [ ] Update the README and verify local-only files are excluded from the submission.
 - [ ] Prepare the walkthrough and submit the GitHub repository link, evidence, and v2-dev-to-main pull request for Somya's review.
@@ -99,7 +102,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     5. Rejected invalid `priority` with `400` ([05-PUT-tasks-Reject-invalid-priority.png](screenshots/api/05-PUT-tasks-Reject-invalid-priority.png)).
     6. Rejected impossible `due_date` with `400` ([06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png)).
     7. Cleared `due_date` explicitly with `null` to SQL `NULL` ([07-PUT-tasks-Clear-the-date-explicitly.png](screenshots/api/07-PUT-tasks-Clear-the-date-explicitly.png)).
-  - **Evidence note:** All 7 screenshot files exist on disk (`80 KB`–`110 KB`); visual pixel inspection of the PNG contents was not performed.
+  - **Evidence note:** All 7 `PUT` screenshot files were visually inspected by Aggi and confirm method, URL, request body, response JSON, and status code.
 - **Broader API Checks & Evidence Closeout (9 of 9 Required Checks Passed):**
   - _(Recorded after commit `386d548`; not part of that docs commit.)_
   - **Check #1 — Create a task with priority and due date (`POST /api/tasks`):** Passed (`201 Created`). Student's manual Postman verification confirmed single and bulk creation with `priority` and `due_date`; evidence: [post-tasks-single-201.png](screenshots/api/post-tasks-single-201.png).
@@ -110,8 +113,39 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
   - **Check #6 — Delete a task (`DELETE /api/tasks/:id`):** Passed (`200 OK`). Visually inspected [08-DELETE-task-200.png](screenshots/api/08-DELETE-task-200.png) shows `DELETE http://localhost:3000/api/tasks/10` (no request body) returning `200 OK` with `{"message": "Task deleted successfully."}`. Follow-up `GET` confirming the deleted task was gone is attributed to Leo's manual verification (no separate `GET` capture).
   - **Check #7 — Submit invalid task data and verify validation (`POST /api/tasks`, `PUT /api/tasks/:id`):** Passed (`400 Bad Request`). Student's/Leo's manual Postman verification for invalid `priority`, impossible `due_date`, and mixed-validity bulk request; evidence: [post-tasks-bulk-invalid-400.png](screenshots/api/post-tasks-bulk-invalid-400.png), [05-PUT-tasks-Reject-invalid-priority.png](screenshots/api/05-PUT-tasks-Reject-invalid-priority.png), [06-PUT-tasks-Reject-impossible-date.png](screenshots/api/06-PUT-tasks-Reject-impossible-date.png).
   - **Check #8 — Access tasks without authentication and verify rejection (`GET /api/tasks` after logout):** Passed (`401 Unauthorized`). Visually inspected [09-GET-tasks-unauthenticated-401.png](screenshots/api/09-GET-tasks-unauthenticated-401.png) shows `GET http://localhost:3000/api/tasks` (no request body) returning `401 Unauthorized` with `{"message": "Not logged in."}` (in addition to the earlier uncaptured `POST /api/tasks` `401`).
-  - **Check #9 — Confirm one user cannot access another user's tasks (`PUT /api/tasks/19` as User B):** Passed (`404 Not Found`). Visually inspected [10-PUT-tasks-other-user-404.png](screenshots/api/10-PUT-tasks-other-user-404.png) shows `PUT http://localhost:3000/api/tasks/19` with JSON body `{"title": "Cross-user edit test", "status": "Pending"}` returning `404 Not Found` with `{"message": "Task not found."}`. User A's recheck confirming task `19`'s title and status were unchanged is attributed to Leo's manual verification.
-  - **Screenshot inspection note:** The three new closeout captures (`08-DELETE-task-200.png`, `09-GET-tasks-unauthenticated-401.png`, `10-PUT-tasks-other-user-404.png`) were visually inspected (including checking for exposed credentials, cookies, or tokens); earlier `POST`/`GET`/`PUT` captures remain verified as files on disk without pixel inspection.
+  - **Check #9 — Confirm one user cannot access another user's tasks (`PUT /api/tasks/19` as User B):** Passed (`404 Not Found`). Visually inspected [10-PUT-tasks-other-user-404.png](screenshots/api/10-PUT-tasks-other-user-404.png) shows `PUT http://localhost:3000/api/tasks/19` with JSON body `{"title": "Cross-user edit test", "status": "Pending"}` returning `404 Not Found` with `{"message": "Task not found."}`. The test record supplies the context that User B was signed in, User A owned task `19`, and Leo's User A recheck confirmed task `19`'s title and status were unchanged.
+  - **Screenshot inspection note:** All 9 of 9 API checks in Section 6 of Somya Barolia's assignment have saved Postman screenshots in `screenshots/api/`, all visually inspected by Aggi (confirming method, URL, request body where applicable, response JSON, and HTTP status code), with manual Postman testing attributed to Leo.
+- **Dashboard Priority & Due-Date UI & Date/Inline-Error Fix Evidence (Closed — Entries `#35`, `#36`, `#37`):**
+  - **Files updated:** `public/dashboard.html`, `public/dashboard.js`, `public/style.css` (create form Priority/Due Date controls, inline edit Priority/Due Date controls sending explicit `null` when cleared, task-card priority badge + `Due: YYYY-MM-DD` / `No due date` display, and inline `role="alert"` save error feedback), and `server.js` (shared `isValidDateString()` helper using `new Date(0)` + `setUTCFullYear(year, month - 1, day)` for `0001`–`9999`).
+  - **Aggi's automated checks:** `node --check server.js` passed (exit code `0`), `node --check public/dashboard.js` passed (exit code `0`), and `git diff --check` passed (exit code `0`).
+  - **Leo's manual browser & Postman verification (all passed after `#37` fix):**
+    - Original browser checklist passed: task creation, priority and due-date display, inline editing and Cancel, clearing a date, status changes and counts, form validation, search, filtering, and deletion (past dates accepted as valid input).
+    - Post-fix inline edits saved `0099-01-15` and `0100-01-15`, persisted across page reload, and clearing a date also persisted.
+    - Postman checks: `POST` accepted valid early leap date `0004-02-29`, rejected `0001-02-29`, `PUT` rejected `2026-02-30`, and follow-up `GET` confirmed the rejected update left the saved date intact.
+    - Inline error feedback: saving an edit for a disposable task deleted in another tab returned `404`, displayed the error beside Save, and kept the inline editor open.
+  - **Browser screenshot evidence:** No browser screenshots exist in `screenshots/` yet (pending capture in the later full browser-flow milestone).
+- **Priority Filter & Task Sorting Evidence (Milestone #11 Partial — Verified & Staged):**
+  - **Files updated:** `public/dashboard.html` (`#priority-filter` and `#sort-select` in `.controls-bar`) and `public/dashboard.js` (`renderTasks()` filtering by search, status, and priority, plus sorting via `compareCreationOrder()` using `created_at` + `id` tie-breaker, `due_date` ascending with undated last, and `PRIORITY_RANK`).
+  - **Aggi's automated checks:** `node --check public/dashboard.js` passed (exit code `0`) and `git diff --check` passed (exit code `0`).
+  - **Leo's manual browser verification (6/6 passed):**
+    1. Default view (`All priorities`, `Newest first`) showed all tasks newest-first.
+    2. Priority filter (`High`, `Medium`, `Low`, `All priorities`) filtered and restored correctly.
+    3. Creation order (`Newest first` ↔ `Oldest first`) reversed task order as expected.
+    4. Due-date order (`Due date – earliest first`) ordered dated tasks chronologically and placed undated tasks last.
+    5. Priority order (`Priority – High to Low`) ordered `High` → `Medium` → `Low`.
+    6. Combined controls (`java` search + `In Progress` + `High` + `Newest first` / `Oldest first`) preserved the matching subset in reversed order and restored the full list on reset.
+  - **Browser screenshot evidence (visually inspected by Aggi):**
+    - Section 9 **#21 (Search and filtering functionality)** & **#22 (Sorting functionality):** [21-22-search-filter-due-date-sort.png](screenshots/browser/21-22-search-filter-due-date-sort.png) (shows `java` search, `In Progress` status, `High` priority, and `Due date – earliest first` with `2026-12-19` above `2027-01-20`).
+- **Overdue Highlighting & Six Summary Counts Evidence (Milestone #11 Final Part — Closed & Staged):**
+  - **Files updated:** `public/dashboard.html` (`#high-priority-count`, `#overdue-count`), `public/dashboard.js` (`getLocalTodayDateString()`, `isTaskOverdue()`, `updateSummary()`, `createTaskElement()` overdue badge & highlight), and `public/style.css` (3x2 `.summary-grid`, `.summary-high-priority`, `.summary-overdue`, `.task-overdue`, `.overdue-badge`, `.task-date-overdue`).
+  - **Aggi's automated checks:** `node --check public/dashboard.js` passed (exit code `0`) and `git diff --check` passed (exit code `0`).
+  - **Leo's manual browser verification (all passed):**
+    - Past-due open tasks show the `Overdue` badge and red highlighting; completed past-due tasks, tasks due today, and tasks without a due date are excluded from overdue highlighting and the `Overdue` count.
+    - All six summary cards display accurate counts and refresh after add, edit, and delete, including status and priority updates.
+    - Search, status, priority filtering, and all four sort options continue to work together.
+  - **Browser screenshot evidence (visually inspected by Aggi):**
+    - Section 9 **#16 (Dashboard with all summary cards):** [16-dashboard-all-summary-cards.png](screenshots/browser/16-dashboard-all-summary-cards.png) (shows all six summary cards: Total Tasks `13`, Pending `4`, In Progress `6`, Completed `3`, High Priority `6`, Overdue `3`).
+    - Section 9 **#19 (Overdue task highlighting):** [19-overdue-task-highlighting.png](screenshots/browser/19-overdue-task-highlighting.png) (shows past-due open tasks with `Overdue` badge, red highlighting, and red due date, while completed past-due tasks are not highlighted).
 
 ---
 

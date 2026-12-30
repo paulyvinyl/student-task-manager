@@ -44,6 +44,16 @@
         <p class="summary-label">Completed</p>
         <p id="completed-count" class="summary-number">0</p>
       </article>
+
+      <article class="card summary-card summary-high-priority">
+        <p class="summary-label">High Priority</p>
+        <p id="high-priority-count" class="summary-number">0</p>
+      </article>
+
+      <article class="card summary-card summary-overdue">
+        <p class="summary-label">Overdue</p>
+        <p id="overdue-count" class="summary-number">0</p>
+      </article>
     </section>
 
     <!-- Add Task Section -->
@@ -69,6 +79,26 @@
             rows="3"
             placeholder="Add details or notes (optional)"
           ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due-date">Due Date</label>
+            <input
+              type="date"
+              id="task-due-date"
+              name="due_date"
+            />
+          </div>
         </div>
 
         <button type="submit" id="add-task-btn" class="btn btn-primary">
@@ -99,6 +129,26 @@
               <option value="Pending">Pending</option>
               <option value="In Progress">In Progress</option>
               <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="priority-filter" class="sr-only">Filter by priority</label>
+            <select id="priority-filter" aria-label="Filter by priority">
+              <option value="All" selected>All priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort-select" class="sr-only">Sort tasks</label>
+            <select id="sort-select" aria-label="Sort tasks">
+              <option value="newest" selected>Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="due_asc">Due date – earliest first</option>
+              <option value="priority_desc">Priority – High to Low</option>
             </select>
           </div>
         </div>

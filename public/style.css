@@ -278,7 +278,7 @@ select:focus {
 /* Summary Cards */
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
@@ -297,6 +297,14 @@ select:focus {
 
 .summary-completed {
   border-top-color: #16a34a;
+}
+
+.summary-high-priority {
+  border-top-color: #ea580c;
+}
+
+.summary-overdue {
+  border-top-color: var(--danger);
 }
 
 .summary-label {
@@ -388,6 +396,34 @@ select:focus {
   color: var(--muted);
 }
 
+.task-date + .task-date {
+  margin-top: 0.15rem;
+}
+
+.task-item.task-overdue {
+  border-color: #fca5a5;
+  border-left: 4px solid var(--danger);
+  background-color: #fffafa;
+}
+
+.task-date-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .task-actions {
   display: flex;
   gap: 0.5rem;
@@ -416,6 +452,27 @@ select:focus {
 .status-completed {
   background-color: var(--completed-bg);
   color: var(--completed-text);
+}
+
+/* Priority Badges */
+.priority-low {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.priority-medium {
+  background-color: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.priority-high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.overdue-badge {
+  background-color: #fee2e2;
+  color: #b91c1c;
 }
 
 .empty-state {
@@ -455,5 +512,9 @@ select:focus {
   .task-actions {
     width: 100%;
     justify-content: flex-end;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
   }
 }
