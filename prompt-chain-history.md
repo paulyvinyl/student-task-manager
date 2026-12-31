@@ -2877,3 +2877,156 @@ Act as my coding assistant for Student Task Manager V2. Continue from prompt-cha
 - Update PROJECT_MILESTONES.md with the verified commit ID and push result. Count the commit and confirmed push once, even if the commit covers multiple tracker rows. Keep Git tallies separate from assignment progress.
 - Leave this post-push tracker update local and unstaged so the recorded SHA refers to the checkpoint just pushed. Do not create a second commit.
 - Report the prompt entry number, commit ID, verified remote branch, final Git tallies, and any local changes still pending. Stop before starting Milestone #12.
+
+
+---
+
+## #45 Prepare Milestone #12 manual browser checklist and evidence plan
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #44. Prepare Milestone #12, the full manual browser-flow test and remaining screenshot evidence, then stop for my results.
+
+Use Somya Barolia’s original assignment. Section 7 defines the 17 browser checks, Section 9 defines the required screenshots, and Section 10 defines the final recording or live demonstration.
+
+Starting point and scope
+
+- Confirm that local v2-dev and origin/v2-dev point to the verified checkpoint ae16686. Inspect working-tree and index status. Preserve the unstaged post-push PROJECT_MILESTONES.md update and keep both untracked API screenshots outside Git and the submission.
+- Inspect the project’s documented launch steps and confirm the commands, local frontend URL, and dashboard URL I should use. I will run the browser tests and capture the evidence.
+- Application changes and Git staging, commits, or pushes are outside this step. The only authorized edit is to append this prompt verbatim to prompt-chain-history.md under the next available entry number, #45 if available.
+
+Give me a manual browser checklist with an Expected Result and space for Actual Result and Pass/Fail for all 17 Section 7 checks. Use this order so I can capture screenshots as I go:
+
+1. Register a new test user → the account is created successfully.
+2. Try registering again with the same email → an appropriate duplicate-email error appears.
+3. Log in with valid credentials → the dashboard opens.
+4. Try logging in with an incorrect password → login is rejected. Arrange the login checks so I can try the bad password first, then sign in correctly without adding a separate logout step.
+5. Add a task → it appears on the dashboard.
+6. Set High priority → High is displayed on the task card.
+7. Set a due date → the correct date is displayed.
+8. Edit a task → the updated information appears.
+9. Complete a task → the Completed count updates.
+10. Add an overdue task → a past-due task whose status is not Completed shows the Overdue indicator.
+11. Search tasks → matching tasks appear.
+12. Filter by status → only tasks with the selected status appear.
+13. Filter by priority → only tasks with the selected priority appear.
+14. Sort tasks → confirm Newest first, Oldest first, Due date – earliest first, and Priority – High to Low. Confirm that sorting works alongside search and status filtering.
+15. Delete a test task → it disappears from the dashboard.
+16. Log out → the app returns to the login page.
+17. Open the dashboard URL directly after logout → dashboard access is denied.
+
+Suggest a small set of test tasks with different priorities, statuses, and due dates so I can run the checklist without repeatedly starting over. Use dates relative to the day I test.
+
+Mark these Section 9 screenshots at the appropriate steps. Use the actual image format for the extension. The names below assume PNG to match the existing browser evidence.
+
+- #14 Registration page — screenshots/browser/14-registration-page.png
+- #15 Login page — screenshots/browser/15-login-page.png
+- #17 Add Task form showing priority and due date — screenshots/browser/17-add-task-priority-and-due-date.png
+- #18 Task cards showing different priorities — screenshots/browser/18-task-cards-different-priorities.png
+- #20 Task editing functionality — screenshots/browser/20-task-editing.png
+- #23 Successful task deletion — screenshots/browser/23-successful-task-deletion.png. Tell me what visible result to capture using the app’s actual deletion behavior.
+- #25 Successful logout and login protection — screenshots/browser/25-logout-and-login-protection.png. If one view cannot show both outcomes clearly, use 25a-successful-logout.png and 25b-dashboard-access-after-logout.png.
+
+Inventory screenshots/browser/ before marking a capture as missing. Reuse suitable existing evidence for #16, #19, #21, and #22, and preserve the verified #24 API evidence. Keep passwords, session values, and other credentials out of submission screenshots.
+
+Briefly note how this same run maps to the Section 10 recording or live demonstration. The final walkthrough remains a later milestone. Do not add screenshot requirements for duplicate registration, incorrect passwords, or empty states.
+
+Report the verified starting state, prompt entry number, the browser checklist, and the exact screenshot gaps. Leave Milestone #12 open and the progress and Git tracker tallies unchanged. Stop for my manual results and screenshot filenames.
+
+
+---
+
+## #46 Close Milestone #12 and verify Section 9 screenshots
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #45. I manually completed all 17 browser checks in Section 7 of Somya Barolia’s assignment. All 17 passed. Verify the saved screenshot evidence and close Milestone #12.
+
+Authorized edits: PROJECT_MILESTONES.md and prompt-chain-history.md only. Inspect Git status first and preserve existing local edits, including the post-push tracker update for ae16686. Do not edit application code, rename screenshots, stage, commit, push, or begin the next milestone.
+
+1. Record my manual results
+
+Record 17/17 passed, attributed to Leo, with a brief actual result for each Section 7 check:
+
+1. Registration succeeded and the app switched to Login.
+2. Duplicate registration was rejected with an already-registered email message.
+3. Valid login opened the dashboard and displayed the test account name.
+4. Incorrect password was rejected and the app stayed on Login.
+5. Alpha study guide appeared after creation.
+6. Alpha displayed High priority and Beta displayed Low.
+7. Alpha displayed the exact due date entered.
+8. Beta’s updated title appeared on the task card after saving.
+9. Beta displayed Completed and the Completed count increased by one.
+10. Gamma showed the Overdue badge and highlighting, and the Overdue count increased by one.
+11. Searching for Alpha showed only Alpha. Clearing search restored Beta and Gamma.
+12. Completed status showed only Beta. Resetting status to All restored Alpha and Gamma.
+13. High showed Alpha, Medium showed Gamma, and Low showed Beta. All priorities restored all three.
+14. All four sort orders matched. With search and Pending applied, newest/oldest reversed Alpha and Gamma while Beta stayed hidden.
+15. Deleting Beta removed it, left Alpha and Gamma visible, and decreased Total Tasks by one.
+16. Logout returned to the Login page.
+17. Opening the dashboard URL while signed out redirected to Login and displayed no task data.
+
+2. Verify the required Section 9 evidence
+
+Open the new captures in screenshots/browser/ and record the actual repo-relative filenames against each requirement:
+
+- #14 Registration page — 14-registration-page.png
+- #15 Login page — 15-login-page.png
+- #17 Add Task form showing priority and due date — 17-add-task-priority-and-due-date.png
+- #18 Task cards showing different priorities — 18-task-cards-different-priorities.png
+- #20 Task editing functionality — 20-task-editing.png
+- #23 Successful task deletion — Locate the image showing the task list after deletion and use its actual filename. The file named 23-successful-task-deletion.png may show only the confirmation popup. If so, use the separate post-deletion capture as the primary evidence and treat the popup as supplemental.
+- #25 Successful logout and login protection — 25a-successful-logout.png and 25b-dashboard-access-after-logout.png. The images show the resulting Login page. My manual results establish that one followed logout and the other followed a direct attempt to reopen the dashboard.
+
+Preserve the existing verified links for #16, #19, #21, #22, and #24. Check that the required screenshots are suitable for submission and show no credentials. Keep both untracked API screenshots outside Git and the submission. If a required screenshot is missing or unsuitable, record the 17/17 manual pass and leave Milestone #12 open with the exact evidence gap.
+
+3. Close the milestone and stop
+
+If the evidence checks out, check off Milestone #12 and refresh the Progress Dashboard to 12 of 14 complete, 2 remaining, and 86%. Set the next milestone to the approved README and submission-exclusions review. Preserve the existing Git & GitHub Tracker and leave its tallies unchanged for this documentation step.
+
+Append this entire prompt verbatim to prompt-chain-history.md under the next available entry number, #46 if available. Review the diff and report the manual pass, verified screenshot paths, milestone status, progress, and prompt entry number. Stop before starting the README review or doing any Git staging, commit, or push.
+
+
+---
+
+## #47 Commit and push Milestone #12 browser evidence
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #46. I authorize one commit and push for the verified Milestone #12 browser-flow checkpoint. Use the full Git procedure: check status, review diffs, stage explicit files, review the staged patch, commit, push, verify the remote, and update the Git & GitHub Tracker.
+
+Verified starting point
+
+Leo passed all 17 Section 7 browser checks. Aggi visually verified the Section 9 screenshots and closed Milestone #12 at 12 of 14 complete (86%). The last verified local and remote commit was ae16686. PROJECT_MILESTONES.md has a local post-push tracker update for that commit, plus the Milestone #12 closeout. Preserve both. Leave Milestone #13 open.
+
+1. Check status and review before staging
+
+- Confirm the repo, branch, HEAD, upstream, and working-tree and index status. Fetch origin and check that a normal fast-forward push is possible. If the branch or staged scope differs materially from this checkpoint, report the difference before committing.
+- Review the actual documentation diffs. Confirm the milestone tracker records the 17/17 pass and links the exact screenshot files below. Use the post-deletion screenshot as the primary evidence for #23.
+- Keep supplemental screenshots and the two untracked API screenshots outside this commit. In particular, confirm that screenshots/api/user-B-logged-in.png is absent from the index. Do not display its contents or delete any local files.
+
+2. Log, stage, and review the checkpoint
+
+- Append this entire prompt verbatim to prompt-chain-history.md under the next available entry number, #47 if available.
+- Record the tested checkpoint in the Git & GitHub Tracker, attributing the 17/17 browser pass to Leo. Reuse an existing row if one already covers this checkpoint.
+- Stage only the following files with explicit paths. Do not use git add .:
+
+  PROJECT_MILESTONES.md
+  prompt-chain-history.md
+  screenshots/browser/14-registration-page.png
+  screenshots/browser/15-login-page.png
+  screenshots/browser/17-add-task-priority-and-due-date.png
+  screenshots/browser/18-task-cards-different-priorities.png
+  screenshots/browser/20-task-editing.png
+  screenshots/browser/23b-successful-task-deletion.png
+  screenshots/browser/25a-successful-logout.png
+  screenshots/browser/25b-dashboard-access-after-logout.png
+
+- Review git status --short, the staged file list and stats, and the actual staged text diff. Confirm the eight staged images are the required captures previously inspected. Run git diff --cached --check.
+- After the staged review passes, record it in the Git tracker, stage that tracker update, and recheck the final staged diff. Count this checkpoint once under the existing tally rules. If any required file is missing or the index contains unrelated work, stop before committing and report the exact issue.
+
+3. Commit, push, and verify
+
+- Create one commit with the message: Complete V2 browser verification and screenshot evidence
+- Verify the new commit SHA and committed file list. Push normally to origin v2-dev. Do not force-push, merge, or open a PR.
+- Run git ls-remote origin refs/heads/v2-dev and confirm that the remote tip matches the full local HEAD SHA. If the push fails or the refs differ, report the result and leave the push unconfirmed.
+
+4. Update the Git tracker and stop
+
+- Record the verified commit ID and remote push result in PROJECT_MILESTONES.md. Count the new commit and verified push once each. Keep Git tallies separate from assignment progress.
+- Leave the post-push tracker update local and unstaged for the next checkpoint. Do not create a second commit.
+- Report the starting and final Git status, staged review result, prompt entry number, commit SHA, verified remote SHA, final tracker tallies, and any local files still pending. Stop before editing the README or starting Milestone #13.

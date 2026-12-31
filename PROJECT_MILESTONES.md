@@ -4,15 +4,15 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 ## Progress Dashboard
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜` **79% Complete**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜` **86% Complete**
 
 | Total Milestones | Completed | Remaining |
 | :--------------: | :-------: | :-------: |
-|        14        |    11     |     3     |
+|        14        |    12     |     2     |
 
-- **Last Completed Milestone:** Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
-- **Next Milestone:** Run the complete browser flow and capture required screenshots. _(Status: Awaiting approval to proceed.)_
-- **Work Ahead:** Run full browser tests with remaining screenshots, update `README.md` / exclusions, and submit the `v2-dev` → `main` pull request.
+- **Last Completed Milestone:** Run the complete browser flow and capture required screenshots.
+- **Next Milestone:** Update the README and verify local-only files are excluded from the submission. _(Status: Awaiting approval to proceed.)_
+- **Work Ahead:** Update `README.md` and verify local-only exclusions, then prepare the walkthrough and submit the `v2-dev` → `main` pull request for Somya's review.
 
 ## 🎮 Git & GitHub Tracker · v2-dev
 
@@ -24,11 +24,12 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 | Record verified PUT Git checkpoint (`PROJECT_MILESTONES.md`) |               — _(Docs-only)_                |     ✅ _(Aggi)_      | ✅ `a67af7f` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Record API evidence audit & pending checks (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`) |               — _(Docs-only)_                | ⬜ _(Leo: `--check` & `--stat` only)_ | ✅ `386d548` _(Leo)_ | ✅ _(Leo, in `origin/v2-dev`)_ |
 | Close out broader API verification & evidence (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`, 3 API PNGs) |              ✅ _(Leo Postman)_              |              ✅ _(Aggi)_              | ✅ `7799a20` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
-| Add priority & due-date controls, card display, & date/inline-error fix (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, `server.js`) | ✅ _(Aggi checks + Leo browser/Postman)_ | ⬜ _(Staged by Aggi; full diff review pending)_ |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
-| Add priority filter & task sorting (`public/dashboard.html`, `public/dashboard.js`, `21-22-search-filter-due-date-sort.png`) |          ✅ _(Leo 6/6 browser)_           |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
-| Add overdue highlighting & 6 summary cards (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, 2 browser PNGs) |            ✅ _(Leo browser)_             |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
+| Add priority & due-date controls, card display, & date/inline-error fix (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, `server.js`) | ✅ _(Aggi checks + Leo browser/Postman)_ | ⬜ _(Staged by Aggi; full diff review pending)_ | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Add priority filter & task sorting (`public/dashboard.html`, `public/dashboard.js`, `21-22-search-filter-due-date-sort.png`) |          ✅ _(Leo 6/6 browser)_           |              ✅ _(Aggi)_              | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Add overdue highlighting & 6 summary cards (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, 2 browser PNGs) |            ✅ _(Leo browser)_             |              ✅ _(Aggi)_              | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Complete full browser flow & Section 9 screenshots (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`, 8 browser PNGs) |         ✅ _(Leo 17/17 browser)_          |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
 
-**Confirmed So Far:** `7` tested · `7` staged diff reviews · `6` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`) · `5` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20` to `origin/v2-dev`)
+**Confirmed So Far:** `8` tested · `8` staged diff reviews · `7` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686`) · `6` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686` to `origin/v2-dev`)
 
 **Badges:**
 
@@ -49,9 +50,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `7799a20` — _"docs: close out API verification and evidence"_ (after `386d548`)
-- **GitHub Push Status:** `origin/v2-dev` matches local `7799a20`
-- **Next Action:** Review and commit the staged Milestone #10–#11 checkpoint, or proceed to Milestone #12 (run the complete browser flow and capture remaining required screenshots).
+- **Latest Local Milestone Commit:** `ae16686` — _"Complete V2 dashboard filtering, sorting, and summaries"_ (after `7799a20`)
+- **GitHub Push Status:** `origin/v2-dev` matches local `ae16686`
+- **Next Action:** Await approval to proceed to Milestone #13 (update `README.md` and verify local-only files are excluded from the submission).
 
 ---
 
@@ -68,7 +69,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 - [x] Complete and capture the required API checks, including DELETE, validation, unauthenticated access, and user isolation.
 - [x] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
 - [x] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
-- [ ] Run the complete browser flow and capture required screenshots.
+- [x] Run the complete browser flow and capture required screenshots.
 - [ ] Update the README and verify local-only files are excluded from the submission.
 - [ ] Prepare the walkthrough and submit the GitHub repository link, evidence, and v2-dev-to-main pull request for Somya's review.
 
@@ -146,6 +147,37 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
   - **Browser screenshot evidence (visually inspected by Aggi):**
     - Section 9 **#16 (Dashboard with all summary cards):** [16-dashboard-all-summary-cards.png](screenshots/browser/16-dashboard-all-summary-cards.png) (shows all six summary cards: Total Tasks `13`, Pending `4`, In Progress `6`, Completed `3`, High Priority `6`, Overdue `3`).
     - Section 9 **#19 (Overdue task highlighting):** [19-overdue-task-highlighting.png](screenshots/browser/19-overdue-task-highlighting.png) (shows past-due open tasks with `Overdue` badge, red highlighting, and red due date, while completed past-due tasks are not highlighted).
+- **Full Browser-Flow & Section 9 Evidence (Milestone #12 — Closed, Entry `#46`):**
+  - **Leo's manual Section 7 browser verification (17/17 passed):**
+    1. Registration succeeded and switched to Login.
+    2. Duplicate registration was rejected with an already-registered email message.
+    3. Valid login opened the dashboard and displayed the test account name.
+    4. Incorrect password was rejected and the app stayed on Login.
+    5. `Alpha study guide` appeared after creation.
+    6. `Alpha` displayed `High` priority and `Beta` displayed `Low`.
+    7. `Alpha` displayed the exact due date entered.
+    8. `Beta`'s updated title appeared on the task card after saving.
+    9. `Beta` displayed `Completed` and the `Completed` count increased by one.
+    10. `Gamma` showed the `Overdue` badge and highlighting, and the `Overdue` count increased by one.
+    11. Searching for `Alpha` showed only `Alpha`; clearing search restored `Beta` and `Gamma`.
+    12. `Completed` status showed only `Beta`; resetting status to `All` restored `Alpha` and `Gamma`.
+    13. `High` showed `Alpha`, `Medium` showed `Gamma`, and `Low` showed `Beta`; `All priorities` restored all three.
+    14. All four sort orders matched; with search and `Pending` applied, newest/oldest reversed `Alpha` and `Gamma` while `Beta` stayed hidden.
+    15. Deleting `Beta` removed it, left `Alpha` and `Gamma` visible, and decreased `Total Tasks` by one.
+    16. Logout returned to the Login page.
+    17. Opening the dashboard URL while signed out redirected to Login and displayed no task data.
+  - **Section 9 screenshot inventory (new captures visually inspected by Aggi; no credentials exposed):**
+    - **#14 Registration page:** [14-registration-page.png](screenshots/browser/14-registration-page.png)
+    - **#15 Login page:** [15-login-page.png](screenshots/browser/15-login-page.png)
+    - **#16 Dashboard with all summary cards:** [16-dashboard-all-summary-cards.png](screenshots/browser/16-dashboard-all-summary-cards.png)
+    - **#17 Add Task form showing priority and due date:** [17-add-task-priority-and-due-date.png](screenshots/browser/17-add-task-priority-and-due-date.png)
+    - **#18 Task cards showing different priorities:** [18-task-cards-different-priorities.png](screenshots/browser/18-task-cards-different-priorities.png)
+    - **#19 Overdue task highlighting:** [19-overdue-task-highlighting.png](screenshots/browser/19-overdue-task-highlighting.png)
+    - **#20 Task editing functionality:** [20-task-editing.png](screenshots/browser/20-task-editing.png)
+    - **#21–#22 Search, filtering, and sorting:** [21-22-search-filter-due-date-sort.png](screenshots/browser/21-22-search-filter-due-date-sort.png)
+    - **#23 Successful task deletion:** [23b-successful-task-deletion.png](screenshots/browser/23b-successful-task-deletion.png) (primary post-deletion list); supplemental confirmation popup: [23a-delete-confirmation.png](screenshots/browser/23a-delete-confirmation.png)
+    - **#24 API testing screenshots:** Preserved under `screenshots/api/` (excluding untracked local `user-B-logged-in.png` and `User-A-task-19.png`).
+    - **#25 Successful logout and login protection:** [25a-successful-logout.png](screenshots/browser/25a-successful-logout.png) and [25b-dashboard-access-after-logout.png](screenshots/browser/25b-dashboard-access-after-logout.png) (resulting Login page views; Leo's manual results establish logout vs. direct dashboard URL protection).
 
 ---
 
