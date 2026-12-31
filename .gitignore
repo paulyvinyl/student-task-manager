@@ -1,5 +1,7 @@
 node_modules/
 .ENV
+.env
 *.DB
+*.db
 .vscode/
 testing-api-notes-somya

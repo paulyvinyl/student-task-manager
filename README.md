@@ -1,19 +1,19 @@
 # Student Task Manager
 
-A full-stack web application where students can register, log in, and manage their personal tasks.
-
-> **Project Status:** This project is currently in the planning and setup stage. All features listed below are **planned** and not yet completed.
+A full-stack web application where students can register, log in, and manage their personal tasks with priorities, due dates, overdue highlighting, search, filtering, sorting, and live dashboard summary counts.
 
 ---
 
-## Planned Features
+## Implemented Features (V2)
 
-- **User Authentication (Planned):** Register a new account, log in, and log out securely.
-- **Protected Dashboard (Planned):** Restrict dashboard access to logged-in users only.
-- **Task Management (Planned):** Add, view, edit, and delete personal tasks.
-- **Task Status Tracking (Planned):** Mark tasks as `pending` or `completed`.
-- **Search and Filter (Planned):** Search tasks by keyword and filter them by status.
-- **Dashboard Summary (Planned):** View a quick summary of total, pending, and completed tasks.
+- **User Authentication:** Register a new account, log in, and log out securely with `bcryptjs` password hashing and `express-session` cookies.
+- **Protected Dashboard:** Restricts `dashboard.html` and `/api/tasks` routes to authenticated sessions.
+- **Task Management:** Create (single or bulk via API), view, edit, and delete personal tasks with strict per-user ownership checks.
+- **Task Priorities & Due Dates:** Assign `Low`, `Medium` (default), or `High` priority and optional `YYYY-MM-DD` due dates when creating or editing tasks, and clear saved due dates explicitly.
+- **Overdue Highlighting:** Automatically highlights past-due open tasks (where `due_date` is before today and `status !== 'Completed'`) with an `Overdue` badge and visual accent.
+- **Search, Filter & Sort:** Live keyword search, status filter (`Pending`, `In Progress`, `Completed`), priority filter (`Low`, `Medium`, `High`), and four sort options (`Newest first`, `Oldest first`, `Due date – earliest first`, `Priority – High to Low`).
+- **Six Dashboard Summary Counts:** Live cards for `Total Tasks`, `Pending`, `In Progress`, `Completed`, `High Priority`, and `Overdue`.
+- **Validation & Error Feedback:** Validates required titles, allowed statuses/priorities, real calendar dates (`0001`–`9999`), transactional bulk `POST` inserts, and inline edit error banners.
 
 ---
 
@@ -68,14 +68,16 @@ The application uses SQLite with two tables:
 
 ### `Tasks`
 
-| Column        | Type / Key  | Description                             |
-| :------------ | :---------- | :-------------------------------------- |
-| `id`          | Primary Key | Unique identifier for each task         |
-| `user_id`     | Foreign Key | References `Users.id`                   |
-| `title`       | Text        | Short title of the task                 |
-| `description` | Text        | Details about the task                  |
-| `status`      | Text        | Task status (`pending` or `completed`)  |
-| `created_at`  | Timestamp   | Date and time when the task was created |
+| Column        | Type / Key  | Description                                                      |
+| :------------ | :---------- | :--------------------------------------------------------------- |
+| `id`          | Primary Key | Unique identifier for each task                                  |
+| `user_id`     | Foreign Key | References `Users.id`                                            |
+| `title`       | Text        | Short title of the task                                          |
+| `description` | Text        | Details about the task (optional)                                |
+| `status`      | Text        | Task status (`Pending`, `In Progress`, or `Completed`)           |
+| `priority`    | Text        | Task priority (`Low`, `Medium`, or `High`; default `Medium`)     |
+| `due_date`    | Text        | Optional calendar due date in `YYYY-MM-DD` format (`NULL` if unset) |
+| `created_at`  | Timestamp   | Date and time when the task was created                          |
 
 ### Relationships & Access Control
 
@@ -94,18 +96,19 @@ The application uses SQLite with two tables:
 
 ---
 
-## Planned API Endpoints
+## API Endpoints
 
-| Method   | Endpoint         | Purpose                                            |
-| :------- | :--------------- | :------------------------------------------------- |
-| `POST`   | `/api/register`  | Register a new student account                     |
-| `POST`   | `/api/login`     | Authenticate a student and start a session         |
-| `POST`   | `/api/logout`    | End the current session and log the student out    |
-| `GET`    | `/api/me`        | Get the currently logged-in student's info         |
-| `GET`    | `/api/tasks`     | Fetch all tasks belonging to the logged-in student |
-| `POST`   | `/api/tasks`     | Create a new task for the logged-in student        |
-| `PUT`    | `/api/tasks/:id` | Update an existing task (ownership verified)       |
-| `DELETE` | `/api/tasks/:id` | Delete a task (ownership verified)                 |
+| Method   | Endpoint         | Purpose                                                                 |
+| :------- | :--------------- | :---------------------------------------------------------------------- |
+| `GET`    | `/api/health`    | Health check confirming the Express server is running                   |
+| `POST`   | `/api/register`  | Register a new student account                                          |
+| `POST`   | `/api/login`     | Authenticate a student and start a session                              |
+| `POST`   | `/api/logout`    | End the current session and log the student out                         |
+| `GET`    | `/api/me`        | Get the currently logged-in student's info                              |
+| `GET`    | `/api/tasks`     | Fetch all tasks belonging to the logged-in student (newest first)       |
+| `POST`   | `/api/tasks`     | Create one task or bulk-create `{ tasks: [...] }` atomically            |
+| `PUT`    | `/api/tasks/:id` | Update a task (preserves omitted `priority`/`due_date`; `null` clears)  |
+| `DELETE` | `/api/tasks/:id` | Delete a task (ownership verified)                                      |
 
 ---
 
@@ -127,16 +130,24 @@ SESSION_SECRET=your_secret_key_here
 
 ## Installation & Running the Project
 
-### 1. Initialize and Install Dependencies
+### 1. Install Dependencies
 
-Run these commands in the `student-task-manager/` root directory:
+Run in the `student-task-manager/` root directory:
 
 ```bash
-npm init -y
-npm install express cors better-sqlite3 bcryptjs express-session dotenv
+npm install
 ```
 
-### 2. Start the Backend Server
+### 2. Configure Environment Variables
+
+Copy `.env.example` to `.env` and set your local values (do not commit `.env`):
+
+```env
+PORT=3000
+SESSION_SECRET=<your_secret_key_here>
+```
+
+### 3. Start the Backend Server
 
 Start the Express server with:
 
@@ -144,12 +155,15 @@ Start the Express server with:
 node server.js
 ```
 
-The backend will listen on the port defined in `.env` (default: `http://localhost:3000`).
+The backend listens on `http://localhost:3000` (and `http://127.0.0.1:3000`, which `public/auth.js` and `public/dashboard.js` call via `API_BASE_URL`).
 
-### 3. Run the Frontend (Live Server)
+### 4. Run the Frontend (Live Server)
 
-- Open `public/index.html` using the **Live Server** extension in your code editor.
-- **Important CORS Note:** Live Server's port number can vary from one computer to another. Make sure the backend CORS configuration allows the **actual frontend origin** shown in your browser's address bar when Live Server starts, rather than assuming a single universal frontend port.
+- Open `public/index.html` using the **Live Server** extension in VS Code.
+- **Local URLs:**
+  - Login / Registration: `http://127.0.0.1:5500/public/index.html`
+  - Dashboard: `http://127.0.0.1:5500/public/dashboard.html`
+- **CORS Origin:** `server.js` configures `FRONTEND_ORIGIN = 'http://127.0.0.1:5500'` with `credentials: true`. If Live Server runs on a different port or host, update `FRONTEND_ORIGIN` in `server.js` to match.
 
 ---
 

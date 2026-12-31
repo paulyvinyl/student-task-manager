@@ -3030,3 +3030,70 @@ Leo passed all 17 Section 7 browser checks. Aggi visually verified the Section 9
 - Record the verified commit ID and remote push result in PROJECT_MILESTONES.md. Count the new commit and verified push once each. Keep Git tallies separate from assignment progress.
 - Leave the post-push tracker update local and unstaged for the next checkpoint. Do not create a second commit.
 - Report the starting and final Git status, staged review result, prompt entry number, commit SHA, verified remote SHA, final tracker tallies, and any local files still pending. Stop before editing the README or starting Milestone #13.
+
+
+---
+
+## #48 Update README and verify submission exclusions
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #46. Work on Milestone #13: update the README and verify that local-only files are excluded from submission.
+
+Starting point
+
+Milestone #12 is complete. Leo passed all 17 browser checks, and the milestone tracker links the required Section 9 evidence. The last verified remote checkpoint is ae16686. The latest milestone, prompt-history, and browser-evidence changes may still be local. Inspect Git status and preserve that work.
+
+Authorized edits: README.md, PROJECT_MILESTONES.md, and prompt-chain-history.md. Application code, .gitignore changes, file removals, staging, commits, pushes, and PR creation are outside this step. If the exclusion audit finds a problem that needs one of those actions, report the exact path and leave the corrective action pending.
+
+1. Review and update the README
+
+Use Sections 8 and 12 of Somya Barolia’s original assignment. Verify the README against the current project files and update only what is missing or outdated:
+
+- Project overview and technologies used.
+- Installation instructions, environment configuration using .env.example, and commands to start the backend and frontend.
+- The correct local URLs and any frontend-origin settings needed to run the app.
+- API details that match the implemented routes, including authentication and task operations.
+- The implemented V2 features: priority and due dates, overdue highlighting, search and filtering, sorting, the six summary counts, and validation.
+
+Check commands and file references against package.json, .env.example, server.js, and the frontend. Preserve accurate existing content. Use placeholders for credentials and environment values. Report which instructions you verified by inspecting files and which, if any, you actually ran.
+
+2. Verify submission exclusions
+
+- Inspect .gitignore, tracked paths, the index, and untracked submission candidates. Confirm that node_modules, .env, and the local SQLite database are excluded from the repository and intended submission.
+- Confirm that .env.example, package.json, and package-lock.json are present and included in the repository as required. Verify that .env.example contains example values only.
+- Use the milestone tracker’s evidence links to identify the required browser and API screenshots. Report which are tracked and which still need to be included in a later Git checkpoint. Keep screenshots/api/user-B-logged-in.png and screenshots/api/User-A-task-19.png outside Git and the submission. Do not display credentials or delete local files.
+- If an exclusion is unresolved, give me the exact path, its current Git state, and the smallest corrective action. Do not treat an ignore rule as proof that an already tracked file is excluded.
+
+3. Document and stop
+
+Append this entire prompt verbatim to prompt-chain-history.md as the next entry, #47 if available. Record the README and exclusion findings in PROJECT_MILESTONES.md. Check off Milestone #13 only if both parts are verified. If it closes, update progress to 13 of 14 complete (93%). If anything blocks closure, leave it open and report the exact gap.
+
+Review the diff and report the README changes, exclusion results, required evidence still awaiting Git inclusion, milestone status, and prompt entry number. Keep Git tallies unchanged. Stop before staging, committing, pushing, or starting the walkthrough and submission milestone.
+
+
+---
+
+## #49 Commit and push README and submission exclusions
+
+Act as my coding assistant for Student Task Manager V2 on v2-dev. Continue from prompt-chain entry #48. I authorize one commit and push for the verified Milestone #13 documentation and submission-exclusions checkpoint. Leave Milestone #14 open.
+
+1. Review the checkpoint and verify exclusions
+
+- Check the repo, branch, HEAD, upstream, working-tree status, and staged and unstaged diffs. Fetch origin and confirm a normal fast-forward push is possible.
+- Review the current README, PROJECT_MILESTONES.md, and prompt-chain-history.md diffs. Confirm the README documents the implemented V2 features, setup, environment, launch URLs, and APIs. Preserve the recorded Milestone #13 closeout and prior Git results.
+- Inspect .gitignore. Add lowercase .env and *.db rules if they are absent, preserving the existing rules. This is the only change authorized beyond the current documentation and tracker updates.
+- Use git check-ignore to verify the exclusions for node_modules/, .env, and student_tasks.db. Separately verify that none is tracked or staged. Confirm that .env.example, package.json, package-lock.json, and the required evidence screenshots are tracked. Keep the two untracked API screenshots outside Git and the submission. Do not display credentials.
+
+2. Log, stage, and review
+
+- Append this entire prompt verbatim to prompt-chain-history.md as the next entry, #49 if available.
+- Stage README.md, PROJECT_MILESTONES.md, prompt-chain-history.md, and .gitignore only if it changed. Use explicit paths.
+- Review the actual staged patch and file list. Run git diff --cached --check. If the index includes unrelated work or an exclusion fails, stop before committing and report the issue.
+- Record the staged review in the Git & GitHub Tracker according to its existing rules. Record the README and exclusion checks as documentation verification. Stage the tracker update and recheck the final index.
+
+3. Commit, push, and verify
+
+- Create one commit. Suggested message: Finalize V2 README and submission exclusions
+- Verify the commit SHA and file list, then push normally to origin v2-dev.
+- Compare the full local HEAD SHA with git ls-remote origin refs/heads/v2-dev. Record the verified commit and push once in the Git tracker. Leave the post-push tracker update local and unstaged.
+
+Report the exclusion checks, staged file list, prompt entry, local and remote SHAs, Git tracker totals, and remaining local changes. Keep assignment progress at 13 of 14. Stop before recording the walkthrough, opening the PR, merging, or submitting the assignment.

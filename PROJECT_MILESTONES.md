@@ -4,15 +4,15 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 
 ## Progress Dashboard
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜` **86% Complete**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜` **93% Complete**
 
 | Total Milestones | Completed | Remaining |
 | :--------------: | :-------: | :-------: |
-|        14        |    12     |     2     |
+|        14        |    13     |     1     |
 
-- **Last Completed Milestone:** Run the complete browser flow and capture required screenshots.
-- **Next Milestone:** Update the README and verify local-only files are excluded from the submission. _(Status: Awaiting approval to proceed.)_
-- **Work Ahead:** Update `README.md` and verify local-only exclusions, then prepare the walkthrough and submit the `v2-dev` → `main` pull request for Somya's review.
+- **Last Completed Milestone:** Update the README and verify local-only files are excluded from the submission.
+- **Next Milestone:** Prepare the walkthrough and submit the GitHub repository link, evidence, and `v2-dev`-to-`main` pull request for Somya's review. _(Status: Awaiting approval to proceed.)_
+- **Work Ahead:** Prepare the walkthrough and submit the GitHub repository link, evidence, and `v2-dev` → `main` pull request for Somya's review.
 
 ## 🎮 Git & GitHub Tracker · v2-dev
 
@@ -27,9 +27,10 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 | Add priority & due-date controls, card display, & date/inline-error fix (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, `server.js`) | ✅ _(Aggi checks + Leo browser/Postman)_ | ⬜ _(Staged by Aggi; full diff review pending)_ | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Add priority filter & task sorting (`public/dashboard.html`, `public/dashboard.js`, `21-22-search-filter-due-date-sort.png`) |          ✅ _(Leo 6/6 browser)_           |              ✅ _(Aggi)_              | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
 | Add overdue highlighting & 6 summary cards (`public/dashboard.html`, `public/dashboard.js`, `public/style.css`, 2 browser PNGs) |            ✅ _(Leo browser)_             |              ✅ _(Aggi)_              | ✅ `ae16686` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
-| Complete full browser flow & Section 9 screenshots (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`, 8 browser PNGs) |         ✅ _(Leo 17/17 browser)_          |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
+| Complete full browser flow & Section 9 screenshots (`PROJECT_MILESTONES.md`, `prompt-chain-history.md`, 8 browser PNGs) |         ✅ _(Leo 17/17 browser)_          |              ✅ _(Aggi)_              | ✅ `de53d78` _(Aggi)_ | ✅ _(Aggi, in `origin/v2-dev`)_ |
+| Update README, `.gitignore` exclusions, & Milestone #13 (`README.md`, `.gitignore`, `PROJECT_MILESTONES.md`, `prompt-chain-history.md`) |       — _(Docs & exclusions verified)_       |              ✅ _(Aggi)_              |     ⬜ _(Pending)_     |        ⬜ _(Pending)_         |
 
-**Confirmed So Far:** `8` tested · `8` staged diff reviews · `7` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686`) · `6` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686` to `origin/v2-dev`)
+**Confirmed So Far:** `8` tested · `9` staged diff reviews · `8` local V2 commits (`8de4406`, `38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686`, `de53d78`) · `7` confirmed push events (`38730e2`, `d98d676`, `a67af7f`, `386d548`, `7799a20`, `ae16686`, `de53d78` to `origin/v2-dev`)
 
 **Badges:**
 
@@ -50,9 +51,9 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 ## 1. Current Checkpoint
 
 - **Active Branch:** `v2-dev` (created from classroom baseline `0d45606`)
-- **Latest Local Milestone Commit:** `ae16686` — _"Complete V2 dashboard filtering, sorting, and summaries"_ (after `7799a20`)
-- **GitHub Push Status:** `origin/v2-dev` matches local `ae16686`
-- **Next Action:** Await approval to proceed to Milestone #13 (update `README.md` and verify local-only files are excluded from the submission).
+- **Latest Local Milestone Commit:** `de53d78` — _"Complete V2 browser verification and screenshot evidence"_ (after `ae16686`)
+- **GitHub Push Status:** `origin/v2-dev` matches local `de53d78`
+- **Next Action:** Await approval to stage/commit `README.md` + Milestone #13 updates and begin Milestone #14 (final walkthrough and `v2-dev` → `main` pull request).
 
 ---
 
@@ -70,7 +71,7 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
 - [x] Add priority and due-date controls to task creation and editing, and display the new fields on task cards.
 - [x] Add priority filtering, sorting, overdue highlighting, and all six dashboard counts. Verify these alongside search and status filtering.
 - [x] Run the complete browser flow and capture required screenshots.
-- [ ] Update the README and verify local-only files are excluded from the submission.
+- [x] Update the README and verify local-only files are excluded from the submission.
 - [ ] Prepare the walkthrough and submit the GitHub repository link, evidence, and v2-dev-to-main pull request for Somya's review.
 
 ---
@@ -178,6 +179,10 @@ This document tracks the approved V2 assignment plan, current checkpoint, verifi
     - **#23 Successful task deletion:** [23b-successful-task-deletion.png](screenshots/browser/23b-successful-task-deletion.png) (primary post-deletion list); supplemental confirmation popup: [23a-delete-confirmation.png](screenshots/browser/23a-delete-confirmation.png)
     - **#24 API testing screenshots:** Preserved under `screenshots/api/` (excluding untracked local `user-B-logged-in.png` and `User-A-task-19.png`).
     - **#25 Successful logout and login protection:** [25a-successful-logout.png](screenshots/browser/25a-successful-logout.png) and [25b-dashboard-access-after-logout.png](screenshots/browser/25b-dashboard-access-after-logout.png) (resulting Login page views; Leo's manual results establish logout vs. direct dashboard URL protection).
+- **README & Submission Exclusions Audit (Milestone #13 — Closed, Entry `#48`):**
+  - **README updates (`README.md`):** Updated project overview, implemented V2 features (priorities, due dates, overdue highlighting, search/filter/sort, six summary counts, validation), `Tasks` schema (`status`, `priority`, `due_date`), `/api/health` and task endpoints, `npm install` + `.env.example` setup, and `http://127.0.0.1:5500` / `http://127.0.0.1:3000` Live Server & CORS instructions. Verified by file inspection (`package.json`, `.env.example`, `server.js`, `public/auth.js`, `public/dashboard.js`); commands were not re-executed.
+  - **Submission exclusions (`git ls-files` & `.gitignore`):** Confirmed `node_modules/`, `.env`, and `student_tasks.db` are untracked and excluded from Git; `.env.example` (placeholder values only), `package.json`, and `package-lock.json` are tracked.
+  - **Screenshot tracking status:** All required Section 6/9 API screenshots and all required Section 9 browser screenshots (`14`, `15`, `16`, `17`, `18`, `19`, `20`, `21-22`, `23b`, `25a`, `25b`) are tracked in Git; `screenshots/api/user-B-logged-in.png` and `screenshots/api/User-A-task-19.png` remain untracked and outside the submission.
 
 ---
 
